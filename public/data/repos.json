@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-22T09:06:18.592Z",
+  "lastUpdated": "2026-12-20T07:24:51.675Z",
   "username": "VermiNew",
   "repos": [
     {
@@ -71,6 +71,24 @@
       "status": "active",
       "category": "frontend",
       "featuredReason": "Smart-home energy monitoring dashboard built with React and TypeScript"
+    },
+    {
+      "id": "hidden-in-plain-sight",
+      "title": "Hidden In Plain Sight",
+      "description": "Fun steganography encoders that hide text in video and audio – readable to the eye, invisible to screenshots.",
+      "technologies": [
+        "Python"
+      ],
+      "language": "Python",
+      "githubUrl": "https://github.com/VermiNew/hidden-in-plain-sight",
+      "liveUrl": "",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2026-12-19T14:28:27.000Z",
+      "updatedAt": "2026-12-19T14:36:46.000Z",
+      "priority": 3,
+      "status": "active"
     },
     {
       "id": "rose",
