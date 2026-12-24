@@ -27,6 +27,7 @@ import {
   SiGnubash,
   SiAndroidstudio
 } from 'react-icons/si';
+import { VscTerminalPowershell } from 'react-icons/vsc';
 import { IoTerminal } from "react-icons/io5";
 import { FaJava } from "react-icons/fa";
 
@@ -192,6 +193,7 @@ const technologies = {
     { id: 'markdown', icon: <SiMarkdown />, level: 'advanced' as SkillLevel }
   ],
   systemDevops: [
+    { id: 'powershell', icon: <VscTerminalPowershell />, level: 'intermediate' as SkillLevel },
     { id: 'androidStudio', icon: <SiAndroidstudio />, level: 'beginner' as SkillLevel },
     { id: 'batch', icon: <IoTerminal />, level: 'intermediate' as SkillLevel }
   ],

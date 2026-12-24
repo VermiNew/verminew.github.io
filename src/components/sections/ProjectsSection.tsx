@@ -7,6 +7,8 @@ import { ProjectCard } from '@/components/ui/ProjectCard';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Repo } from '@/types/repo';
+import { applyProjectCopy, isHiddenProject } from '@/content/projectContent';
+import type { SupportedLanguage } from '@/i18n';
 
 const Description = styled.p`
   max-width: 62ch;
@@ -153,16 +155,25 @@ interface OrganizedProjects {
 }
 
 export const ProjectsSection: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language: SupportedLanguage = (i18n.resolvedLanguage ?? i18n.language).startsWith('pl') ? 'pl' : 'en';
   const [activeFilters, setActiveFilters] = useState<string[]>(['all']);
   const [showAllActive, setShowAllActive] = useState(false);
   const { data, isLoading, error, warning, retry } = useRepos();
 
+  // Generated GitHub data with hand-written titles/descriptions applied and
+  // non-project repositories (profile README) removed.
+  const repos = useMemo(
+    () => (data?.repos ?? [])
+      .filter((repo) => !isHiddenProject(repo.id))
+      .map((repo) => applyProjectCopy(repo, language)),
+    [data?.repos, language],
+  );
+
   const availableTechnologies = useMemo(() => {
-    if (!data?.repos) return [];
     const technologies = new Set<string>();
 
-    data.repos
+    repos
       .filter((project) => !project.archived && project.status !== 'archived')
       .forEach((project) => {
         if (project.language && filterValidTechnology(project.language)) {
@@ -176,7 +187,7 @@ export const ProjectsSection: React.FC = () => {
       });
 
     return Array.from(technologies).sort();
-  }, [data?.repos]);
+  }, [repos]);
 
   const filters = useMemo(() => [
     { id: 'all', label: t('projects.filters.all') },
@@ -200,8 +211,7 @@ export const ProjectsSection: React.FC = () => {
   }, []);
 
   const filteredProjects = useMemo(() => {
-    if (!data?.repos) return [];
-    const visibleRepositories = data.repos.filter((project) => !project.archived && project.status !== 'archived');
+    const visibleRepositories = repos.filter((project) => !project.archived && project.status !== 'archived');
     if (activeFilters.includes('all')) return visibleRepositories;
     return visibleRepositories.filter(project => {
       const projectTechnologies = [
@@ -212,7 +222,7 @@ export const ProjectsSection: React.FC = () => {
         projectTechnologies.includes(filter.toLowerCase())
       );
     });
-  }, [data?.repos, activeFilters]);
+  }, [repos, activeFilters]);
 
   const organizedProjects = useMemo(() => {
     const all = filteredProjects.reduce<OrganizedProjects>((acc, project) => {

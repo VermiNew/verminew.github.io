@@ -28,7 +28,7 @@
   "hero": {
     "eyebrow": "VermiNew · student informatyki",
     "title": "Michał Oślizło",
-    "description": "Buduję strony i aplikacje webowe. Uczę się przez robienie, używam AI jako narzędzia i nie udaję, że wiem wszystko.",
+    "description": "Buduję strony i aplikacje webowe, a po godzinach programuję mikrokontrolery i automatyzuję Windowsa w PowerShellu. Uczę się przez robienie.",
     "highlights": [
       "INF.03 + INF.04",
       "React + TypeScript",
@@ -43,11 +43,11 @@
     "title": "O mnie",
     "imageAlt": "Portret Michała Oślizło (VermiNew)",
     "name": "Michał Oślizło",
-    "intro": "Jestem Michał, student informatyki i programista-amator z Podkarpacia. Urodziłem się w październiku 2006 roku.",
-    "focus": "Skupiam się na stronach internetowych i aplikacjach webowych. Zdałem kwalifikacje INF.03 i INF.04. Używam AI jako narzędzia pracy — nie po to żeby zastąpiło myślenie, ale żeby robić więcej rzeczy szybciej. Właśnie tak powstało to portfolio.",
+    "intro": "Jestem Michał, student informatyki z Podkarpacia. Programuję od technikum, a pod nazwą VermiNew publikuję to, co zbuduję.",
+    "focus": "Skupiam się na stronach internetowych i aplikacjach webowych. Zdałem kwalifikacje INF.03 i INF.04. Używam AI jako narzędzia pracy — nie po to, żeby zastąpiło myślenie, ale żeby robić więcej rzeczy szybciej. Właśnie tak powstało to portfolio.",
     "nameOrigin": {
       "title": "Skąd wzięła się nazwa VermiNew?",
-      "description": "Ver - Version, Mi - Michał, New - ciągła nauka nowych rzeczy. Krótko: zawsze jakaś nowa wersja siebie."
+      "description": "Ver — version, Mi — Michał, New — ciągła nauka nowych rzeczy. Krótko: zawsze jakaś nowa wersja siebie."
     },
     "birthInfo": "Urodzony w październiku 2006",
     "profiles": {
@@ -62,8 +62,8 @@
       "title": "O sobie",
       "education": {
         "title": "Edukacja",
-        "current": "Studia informatyczne",
-        "achievements": "Kwalifikacja INF.03 zdana, INF.04 zdana (egzamin praktyczny i teoretyczny)"
+        "current": "Studia informatyczne (w trakcie)",
+        "achievements": "Kwalifikacje zawodowe INF.03 i INF.04 — zdane (część praktyczna i teoretyczna)"
       },
       "languages": {
         "title": "Języki",
@@ -73,14 +73,14 @@
       "interests": {
         "title": "Zainteresowania",
         "list": [
-          "Projekty webowe z AI jako narzędziem",
+          "Automatyzacja Windowsa w PowerShellu",
           "Mikrokontrolery — ESP32, STM32 (hobbystycznie)",
           "Nowe technologie — uczę się przez robienie, nie przez czytanie"
         ]
       },
       "strengths": {
         "title": "Co mnie kręci",
-        "description": "Koduję bo lubię jak coś działa. Satysfakcja z widzenia efektu pracy jest po prostu dobra i tyle."
+        "description": "Koduję, bo lubię, jak coś działa. Satysfakcja, kiedy widzę efekt swojej pracy, jest po prostu dobra i tyle."
       },
       "growth": {
         "title": "Czego nie udaję że potrafię",
@@ -91,7 +91,6 @@
         "description": "Jestem studentem, więc mogę pracować kilka godzin dziennie — nie pełny etat. Wyłącznie zdalnie.",
         "workConditions": [
           "Elastyczne godziny",
-          "Tylko zdalnie",
           "Preferuję projekty, nie zlecenia godzinowe",
           "Dostępność w wybrane dni tygodnia"
         ],
@@ -100,7 +99,6 @@
           "description": "Przyjmuję zlecenia. Model płatności: 50% na start, 50% po akceptacji gotowego projektu.",
           "highlights": [
             "Konkretne warunki przed startem",
-            "Płatność podzielona na dwie transze",
             "Regularny kontakt w trakcie projektu",
             "Poprawki w ramach ustalonego zakresu"
           ]
@@ -113,8 +111,8 @@
     },
     "skills": {
       "title": "Umiejętności",
-      "description": "Technologie z którymi faktycznie pracuję",
-      "aiNote": "Używam AI jako narzędzia — to pozwala mi robić rzeczy które technicznie wykraczają poza moje obecne doświadczenie, ucząc się przy okazji.",
+      "description": "Technologie, z którymi faktycznie pracuję",
+      "aiNote": "Używam AI jako narzędzia — to pozwala mi robić rzeczy, które technicznie wykraczają poza moje obecne doświadczenie, i przy okazji się uczyć.",
       "filterAll": "Wszystkie",
       "filterFrontend": "Frontend",
       "filterBackend": "Backend",
@@ -134,8 +132,8 @@
       },
       "categories": {
         "frontendCore": {
-          "title": "Frontend — Podstawy",
-          "description": "Fundamentalne technologie frontendowe",
+          "title": "Frontend — podstawy",
+          "description": "Podstawy każdej strony",
           "skills": {
             "html5": {
               "name": "HTML5",
@@ -156,8 +154,8 @@
           }
         },
         "frontendFrameworks": {
-          "title": "Frontend — Frameworki i Biblioteki",
-          "description": "Zaawansowane narzędzia do tworzenia interfejsów",
+          "title": "Frontend — frameworki i biblioteki",
+          "description": "Do budowania większych interfejsów",
           "skills": {
             "react": {
               "name": "React",
@@ -182,7 +180,7 @@
           }
         },
         "backendDb": {
-          "title": "Backend i Bazy Danych",
+          "title": "Backend i bazy danych",
           "description": "Technologie serwerowe i bazodanowe",
           "skills": {
             "php": {
@@ -196,8 +194,8 @@
           }
         },
         "programming": {
-          "title": "Języki Programowania",
-          "description": "Główne języki w których piszę",
+          "title": "Języki programowania",
+          "description": "Języki, w których piszę",
           "skills": {
             "cpp": {
               "name": "C++",
@@ -232,9 +230,13 @@
           }
         },
         "systemDevops": {
-          "title": "System i Automatyzacja",
+          "title": "System i automatyzacja",
           "description": "Skrypty i narzędzia systemowe",
           "skills": {
+            "powershell": {
+              "name": "PowerShell",
+              "description": "Własne narzędzia: pwt i Wintonomy (konfiguracja Windowsa)"
+            },
             "batch": {
               "name": "Batch",
               "description": "Skrypty Windows, automatyzacja zadań"
@@ -247,7 +249,7 @@
         },
         "plannedSkills": {
           "title": "Planowane",
-          "description": "Technologie które chcę opanować",
+          "description": "Technologie, które chcę opanować",
           "skills": {
             "bash": {
               "name": "Bash",
@@ -260,7 +262,7 @@
   },
   "projects": {
     "title": "Projekty",
-    "description": "Najpierw rzeczy, które najlepiej pokazują jak pracuję. Reszta repozytoriów nadal jest niżej — niczego nie chowam.",
+    "description": "Najpierw rzeczy, które najlepiej pokazują, jak pracuję. Reszta repozytoriów jest niżej — niczego nie chowam.",
     "descriptionFallback": "Repozytorium w trakcie opisywania — kod i historia zmian są dostępne na GitHubie.",
     "filters": {
       "all": "Wszystkie",
@@ -282,8 +284,8 @@
         "private": "Prywatny"
       }
     },
-    "viewGithub": "Zobacz na GitHub",
-    "visitLive": "Zobacz na żywo",
+    "viewGithub": "Kod na GitHubie",
+    "visitLive": "Otwórz stronę",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -326,7 +328,7 @@
   },
   "order": {
     "title": "Zleć projekt",
-    "description": "Masz pomysł na stronę lub aplikację? Wypełnij formularz — wygeneruję paczkę z detalami zamówienia gotową do wysyłki e-mailem. Wycenę podaję po zapoznaniu się ze szczegółami. Model płatności: 50% na start, 50% po akceptacji.",
+    "description": "Masz pomysł na stronę lub aplikację? Wypełnij formularz, a przygotuje on paczkę ze szczegółami zlecenia, którą wyślesz mi e-mailem. Wycenę podaję po zapoznaniu się ze szczegółami.",
     "preview": {
       "cta": "Wypełnij formularz",
       "hint": "Kliknij, aby otworzyć"
@@ -358,7 +360,7 @@
       ],
       "budget": "Orientacyjny budżet",
       "budgetPlaceholder": "Wybierz przedział",
-      "budgetHint": "Wycenę podaję po analizie. Model płatności: 50% na start · 50% po akceptacji",
+      "budgetHint": "Wycenę podaję po analizie. Płatność: 50% na start, 50% po akceptacji.",
       "budgetOptions": [
         "Do 500 zł (mała strona, landing page, poprawki)",
         "500 zł – 1 500 zł (standardowa strona wizytówkowa)",
@@ -407,7 +409,7 @@
         "Instytucja publiczna"
       ],
       "references": "Inspiracje / linki referencyjne (opcjonalne)",
-      "referencesPlaceholder": "Linki do stron które Ci się podobają (po jednym w linii)",
+      "referencesPlaceholder": "Linki do stron, które Ci się podobają (po jednym w linii)",
       "existingProject": "Stan projektu",
       "existingProjectPlaceholder": "Nowy projekt czy rozbudowa?",
       "existingProjectOptions": [
@@ -498,7 +500,7 @@
     "close": "Zamknij Politykę Prywatności",
     "openLink": "Polityka Prywatności",
     "lastUpdatedLabel": "Ostatnia aktualizacja",
-    "lastUpdated": "24 sierpnia 2026",
+    "lastUpdated": "24 grudnia 2026",
     "intro": "Ta Polityka Prywatności opisuje, co dzieje się z danymi osób korzystających ze strony verminew.github.io oraz formularza zlecenia.",
     "puodoNote": "Możesz również wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych:",
     "sections": [
@@ -536,12 +538,11 @@
       {
         "title": "Hosting i usługi zewnętrzne",
         "paragraphs": [
-          "Strona jest hostowana w GitHub Pages i korzysta z fontów ładowanych z Google Fonts. Przeglądarka łączy się z tymi usługami podczas otwierania strony.",
+          "Strona jest hostowana w GitHub Pages. Fonty są przechowywane na tej samej stronie, więc przeglądarka nie łączy się z Google Fonts.",
           "Usługi zewnętrzne przetwarzają dane zgodnie z własnymi zasadami prywatności. Nie wykorzystuję ich do reklamy ani własnej analityki."
         ],
         "list": [
           "GitHub Pages — hosting strony; GitHub może przetwarzać techniczne dane połączenia, w tym adres IP, dla bezpieczeństwa usługi.",
-          "Google Fonts — dostawca fontów; żądanie fontu może obejmować adres IP i techniczne dane przeglądarki.",
           "Proton Mail — dostawca skrzynki e-mail; przetwarza treść wiadomości dopiero po jej wysłaniu na {{adminEmail}}."
         ]
       },
@@ -570,7 +571,7 @@
         "title": "Cookies i pamięć przeglądarki",
         "paragraphs": [
           "Strona nie używa własnych plików cookies do celów reklamowych ani analitycznych.",
-          "GitHub Pages i Google Fonts mogą stosować własne mechanizmy techniczne zgodnie z własnymi politykami prywatności."
+          "GitHub Pages może stosować własne mechanizmy techniczne zgodnie z własną polityką prywatności."
         ]
       },
       {
@@ -591,11 +592,11 @@
       },
       "desktop": {
         "title": "Aplikacje desktopowe",
-        "description": "Programy na Windows (i wieloplatformowe jeśli trzeba). Narzędzia wewnętrzne, automatyzacja, cokolwiek potrzebujesz na komputer."
+        "description": "Programy na Windowsa (i wieloplatformowe, jeśli trzeba). Narzędzia wewnętrzne, automatyzacja — cokolwiek potrzebujesz na komputerze."
       },
       "mobile": {
         "title": "Aplikacje mobilne",
-        "description": "Od PWA działającego z przeglądarki, przez React Native, po natywne rozwiązania na Androida."
+        "description": "Od PWA działającej w przeglądarce, przez React Native, po natywne aplikacje na Androida."
       }
     }
   },
@@ -603,7 +604,7 @@
     "title": "Kontakt",
     "social": {
       "title": "Gdzie mnie znaleźć",
-      "description": "Napisz do mnie przez dowolną z tych platform"
+      "description": "Najprościej napisać e-mail. Jestem też na GitHubie, LinkedInie i Discordzie."
     },
     "info": {
       "title": "Informacje",
@@ -670,7 +671,7 @@
     "copyFailed": "Nie udało się skopiować. Nazwa: {{username}}",
     "language": {
       "available": "Dostępna polska wersja językowa!",
-      "detected": "Zauważyliśmy, że używasz przeglądarki z polskim językiem. Nasza strona jest dostępna również po polsku!",
+      "detected": "Twoja przeglądarka jest ustawiona na polski. Strona jest dostępna również po polsku!",
       "settingsHint": "Kliknij ikonę ustawień w prawym dolnym rogu, aby zmienić język na polski.",
       "dontShowAgain": "Nie pokazuj więcej",
       "understand": "Rozumiem",
@@ -687,7 +688,7 @@
       },
       {
         "question": "Jak wygląda współpraca od początku do końca?",
-        "answer": "Po otrzymaniu formularza wracam z pytaniami lub od razu z wyceną. Jeśli warunki nam odpowiadają, ustalamy zakres, termin i szczegóły współpracy. Realizację rozpoczynam po wpłacie zaliczki w wysokości 50%, na bieżąco informując o postępach. Po zaakceptowaniu efektu końcowego przekazuję pełny kod źródłowy wraz z prawami autorskimi."
+        "answer": "Po otrzymaniu formularza wracam z pytaniami lub od razu z wyceną. Jeśli warunki nam odpowiadają, ustalamy zakres, termin i szczegóły współpracy. Realizację rozpoczynam po wpłacie zaliczki w wysokości 50%, na bieżąco informując o postępach. Po zaakceptowaniu efektu końcowego i drugiej wpłacie przekazuję kod źródłowy."
       },
       {
         "question": "Jak długo trwa realizacja projektu?",
@@ -716,10 +717,6 @@
       {
         "question": "Czy otrzymam kod źródłowy po zakończeniu projektu?",
         "answer": "Tak. Pełny kod źródłowy oraz prawa autorskie przechodzą na Ciebie z chwilą finalizacji płatności."
-      },
-      {
-        "question": "Jak się z Tobą skontaktować?",
-        "answer": "Najszybciej przez e-mail (werminew@protonmail.com) lub Discord. Odpowiadam zazwyczaj w ciągu 24–48 godzin, w dni robocze w godzinach 16:00–20:00."
       }
     ]
   },

@@ -3,28 +3,6 @@
   "username": "VermiNew",
   "repos": [
     {
-      "id": "verminew.github.io",
-      "title": "Verminew.github.io",
-      "description": "My first full-fledged website.",
-      "technologies": [
-        "HTML",
-        "JavaScript",
-        "TypeScript"
-      ],
-      "language": "TypeScript",
-      "githubUrl": "https://github.com/VermiNew/verminew.github.io",
-      "liveUrl": "https://verminew.github.io/",
-      "featured": true,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2023-02-12T14:30:29.000Z",
-      "updatedAt": "2026-11-12T10:00:04.000Z",
-      "priority": 1,
-      "status": "active",
-      "category": "frontend",
-      "featuredReason": "Portfolio website built with React, TypeScript and styled-components"
-    },
-    {
       "id": "w-chrystusie",
       "title": "W Chrystusie",
       "description": "Modlitwy, różaniec i pieśni w jednym miejscu.",
@@ -45,32 +23,52 @@
       "priority": 1,
       "status": "active",
       "category": "frontend",
-      "featuredReason": "Catholic web app with prayers, rosary and hymns"
+      "featuredReason": "Live Catholic web app with prayers, songbook, Bible and rosary"
     },
     {
-      "id": "energy-monitoring-system",
-      "title": "Energy Monitoring System",
-      "description": "",
+      "id": "esp32-stm32-bridge",
+      "title": "Esp32 Stm32 Bridge",
+      "description": "ESP32 master and STM32 Blue Pill over UART - ASCII/CRC16 protocol with full peripheral control: GPIO, ADC, PWM, I2C, SPI, EEPROM, IRQ",
       "technologies": [
-        "CSS",
-        "Dockerfile",
-        "HTML",
-        "JavaScript",
-        "Shell",
-        "TypeScript"
+        "Batchfile",
+        "C",
+        "C++",
+        "PowerShell",
+        "Python",
+        "Shell"
       ],
-      "language": "TypeScript",
-      "githubUrl": "https://github.com/VermiNew/energy-monitoring-system",
+      "language": "C",
+      "githubUrl": "https://github.com/VermiNew/esp32-stm32-bridge",
       "liveUrl": "",
       "featured": true,
       "archived": false,
       "visibility": "public",
-      "createdAt": "2026-01-02T19:19:59.000Z",
-      "updatedAt": "2026-07-25T10:22:29.000Z",
+      "createdAt": "2026-06-13T11:29:18.000Z",
+      "updatedAt": "2026-07-22T13:41:54.000Z",
       "priority": 1,
       "status": "active",
-      "category": "frontend",
-      "featuredReason": "Smart-home energy monitoring dashboard built with React and TypeScript"
+      "category": "tools",
+      "featuredReason": "Two microcontrollers, a custom UART protocol and low-level peripheral control"
+    },
+    {
+      "id": "wintonomy",
+      "title": "Wintonomy",
+      "description": "A PowerShell toolkit for configuring fresh Windows installs safely, iteratively, and with full user control.",
+      "technologies": [
+        "PowerShell"
+      ],
+      "language": "PowerShell",
+      "githubUrl": "https://github.com/VermiNew/wintonomy",
+      "liveUrl": "",
+      "featured": true,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2026-05-15T17:52:16.000Z",
+      "updatedAt": "2026-06-02T13:11:13.000Z",
+      "priority": 1,
+      "status": "active",
+      "category": "tools",
+      "featuredReason": "Safe, step-by-step PowerShell automation for fresh Windows installs"
     },
     {
       "id": "hidden-in-plain-sight",
@@ -108,6 +106,26 @@
       "visibility": "public",
       "createdAt": "2026-07-01T11:50:53.000Z",
       "updatedAt": "2026-11-21T22:15:01.000Z",
+      "priority": 3,
+      "status": "active"
+    },
+    {
+      "id": "verminew.github.io",
+      "title": "Verminew.github.io",
+      "description": "My first full-fledged website.",
+      "technologies": [
+        "HTML",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "language": "TypeScript",
+      "githubUrl": "https://github.com/VermiNew/verminew.github.io",
+      "liveUrl": "https://verminew.github.io/",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2023-02-12T14:30:29.000Z",
+      "updatedAt": "2026-11-12T10:00:04.000Z",
       "priority": 3,
       "status": "active"
     },
@@ -175,6 +193,29 @@
       "status": "active"
     },
     {
+      "id": "energy-monitoring-system",
+      "title": "Energy Monitoring System",
+      "description": "",
+      "technologies": [
+        "CSS",
+        "Dockerfile",
+        "HTML",
+        "JavaScript",
+        "Shell",
+        "TypeScript"
+      ],
+      "language": "TypeScript",
+      "githubUrl": "https://github.com/VermiNew/energy-monitoring-system",
+      "liveUrl": "",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2026-01-02T19:19:59.000Z",
+      "updatedAt": "2026-07-25T10:22:29.000Z",
+      "priority": 3,
+      "status": "active"
+    },
+    {
       "id": "diffbox",
       "title": "Diffbox",
       "description": "",
@@ -190,29 +231,6 @@
       "visibility": "public",
       "createdAt": "2026-06-02T12:49:52.000Z",
       "updatedAt": "2026-07-22T13:51:12.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
-      "id": "esp32-stm32-bridge",
-      "title": "Esp32 Stm32 Bridge",
-      "description": "ESP32 master and STM32 Blue Pill over UART - ASCII/CRC16 protocol with full peripheral control: GPIO, ADC, PWM, I2C, SPI, EEPROM, IRQ",
-      "technologies": [
-        "Batchfile",
-        "C",
-        "C++",
-        "PowerShell",
-        "Python",
-        "Shell"
-      ],
-      "language": "C",
-      "githubUrl": "https://github.com/VermiNew/esp32-stm32-bridge",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-06-13T11:29:18.000Z",
-      "updatedAt": "2026-07-22T13:41:54.000Z",
       "priority": 3,
       "status": "active"
     },
@@ -263,24 +281,6 @@
       "visibility": "public",
       "createdAt": "2026-06-06T13:46:01.000Z",
       "updatedAt": "2026-06-06T13:46:05.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
-      "id": "wintonomy",
-      "title": "Wintonomy",
-      "description": "A PowerShell toolkit for configuring fresh Windows installs safely, iteratively, and with full user control.",
-      "technologies": [
-        "PowerShell"
-      ],
-      "language": "PowerShell",
-      "githubUrl": "https://github.com/VermiNew/wintonomy",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-05-15T17:52:16.000Z",
-      "updatedAt": "2026-06-02T13:11:13.000Z",
       "priority": 3,
       "status": "active"
     },

@@ -15,21 +15,23 @@ const REPOSITORY_FILTERS = Object.freeze({
   includeArchived: false,
 });
 
+// Projects shown first on the site. Polish/English copy for them lives in
+// src/content/projectContent.ts; featuredReason here is the English fallback.
 const FEATURED_REPOSITORIES = Object.freeze({
-  'verminew.github.io': {
-    category: 'frontend',
-    priority: 1,
-    featuredReason: 'Portfolio website built with React, TypeScript and styled-components',
-  },
   'w-chrystusie': {
     category: 'frontend',
     priority: 1,
-    featuredReason: 'Catholic web app with prayers, rosary and hymns',
+    featuredReason: 'Live Catholic web app with prayers, songbook, Bible and rosary',
   },
-  'energy-monitoring-system': {
-    category: 'frontend',
+  'esp32-stm32-bridge': {
+    category: 'tools',
     priority: 1,
-    featuredReason: 'Smart-home energy monitoring dashboard built with React and TypeScript',
+    featuredReason: 'Two microcontrollers, a custom UART protocol and low-level peripheral control',
+  },
+  wintonomy: {
+    category: 'tools',
+    priority: 1,
+    featuredReason: 'Safe, step-by-step PowerShell automation for fresh Windows installs',
   },
 });
 

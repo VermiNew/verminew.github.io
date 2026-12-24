@@ -28,7 +28,7 @@
   "hero": {
     "eyebrow": "VermiNew · computer science student",
     "title": "Michał Oślizło",
-    "description": "I build websites and web apps. I learn by making things, use AI as a tool, and don't pretend I know everything.",
+    "description": "I build websites and web apps, and after hours I program microcontrollers and automate Windows with PowerShell. I learn by making things.",
     "highlights": [
       "INF.03 + INF.04",
       "React + TypeScript",
@@ -43,11 +43,11 @@
     "title": "About Me",
     "imageAlt": "Portrait of Michał Oślizło (VermiNew)",
     "name": "Michał Oślizło",
-    "intro": "I'm Michał, a computer science student and self-taught developer from Poland. I was born in October 2006.",
-    "focus": "I focus on websites and web applications. Passed INF.03 and INF.04 qualifications. I use AI as a tool — not to replace thinking, but to ship things faster. This portfolio is proof of that.",
+    "intro": "I'm Michał, a computer science student from south-eastern Poland. I've been programming since technical school, and I publish what I build under the name VermiNew.",
+    "focus": "I focus on websites and web applications. I passed the INF.03 and INF.04 vocational qualifications. I use AI as a tool — not to replace thinking, but to get more done, faster. That's how this portfolio was built.",
     "nameOrigin": {
       "title": "What's behind the name VermiNew?",
-      "description": "Ver - Version, Mi - Michał, New - always learning something new. Always a new version of myself."
+      "description": "Ver — version, Mi — Michał, New — always learning something new. In short: always a new version of myself."
     },
     "birthInfo": "Born in October 2006",
     "profiles": {
@@ -62,25 +62,25 @@
       "title": "About Me",
       "education": {
         "title": "Education",
-        "current": "Computer science studies",
-        "achievements": "INF.03 qualification passed, INF.04 qualification passed (practical and theoretical)"
+        "current": "Computer science studies (ongoing)",
+        "achievements": "INF.03 and INF.04 vocational qualifications — passed (practical and written exams)"
       },
       "languages": {
         "title": "Languages",
-        "native": "Polish (Native)",
+        "native": "Polish (native)",
         "english": "English (B2 — extended-level school exam)"
       },
       "interests": {
         "title": "Interests",
         "list": [
-          "Web projects with AI as a tool",
+          "Automating Windows with PowerShell",
           "Microcontrollers — ESP32, STM32 (hobby)",
           "New tech — I learn by building, not by reading"
         ]
       },
       "strengths": {
         "title": "What I enjoy",
-        "description": "I code because I like it when things work. Seeing the result of my work is genuinely satisfying. That's it."
+        "description": "I code because I like it when things work. Seeing the result of my own work is genuinely satisfying, and that's it."
       },
       "growth": {
         "title": "What I won't pretend I'm good at",
@@ -91,7 +91,6 @@
         "description": "I'm a student, so I can work a few hours a day — not full-time. Remote only.",
         "workConditions": [
           "Flexible hours",
-          "Remote only",
           "Project-based work preferred",
           "Available on selected days"
         ],
@@ -100,7 +99,6 @@
           "description": "I take freelance projects. Payment model: 50% upfront, 50% on acceptance.",
           "highlights": [
             "Clear terms before we start",
-            "Two-instalment payment",
             "Regular updates during the project",
             "Revisions within agreed scope"
           ]
@@ -114,7 +112,7 @@
     "skills": {
       "title": "Skills",
       "description": "Technologies I actually work with",
-      "aiNote": "I use AI as a tool — it lets me ship things beyond my current experience level while learning along the way.",
+      "aiNote": "I use AI as a tool — it lets me build things beyond my current experience and learn along the way.",
       "filterAll": "All",
       "filterFrontend": "Frontend",
       "filterBackend": "Backend",
@@ -134,8 +132,8 @@
       },
       "categories": {
         "frontendCore": {
-          "title": "Frontend Core",
-          "description": "Fundamental frontend technologies",
+          "title": "Frontend basics",
+          "description": "The basis of every website",
           "skills": {
             "html5": {
               "name": "HTML5",
@@ -156,8 +154,8 @@
           }
         },
         "frontendFrameworks": {
-          "title": "Frontend Frameworks & Libraries",
-          "description": "Advanced tools for building interfaces",
+          "title": "Frontend frameworks and libraries",
+          "description": "For building larger interfaces",
           "skills": {
             "react": {
               "name": "React",
@@ -182,7 +180,7 @@
           }
         },
         "backendDb": {
-          "title": "Backend & Databases",
+          "title": "Backend and databases",
           "description": "Server-side and database technologies",
           "skills": {
             "php": {
@@ -196,7 +194,7 @@
           }
         },
         "programming": {
-          "title": "Programming Languages",
+          "title": "Programming languages",
           "description": "Languages I write in",
           "skills": {
             "cpp": {
@@ -232,9 +230,13 @@
           }
         },
         "systemDevops": {
-          "title": "System & Automation",
+          "title": "System and automation",
           "description": "Scripting and system tools",
           "skills": {
+            "powershell": {
+              "name": "PowerShell",
+              "description": "My own tools: pwt and Wintonomy (Windows setup)"
+            },
             "batch": {
               "name": "Batch",
               "description": "Windows scripting and task automation"
@@ -260,7 +262,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "The projects that best show how I work come first. The rest of my repositories are still below — I'm not hiding anything.",
+    "description": "The projects that best show how I work come first. The rest of my repositories are below — I'm not hiding anything.",
     "descriptionFallback": "Repository description in progress — the code and commit history are available on GitHub.",
     "filters": {
       "all": "All",
@@ -281,8 +283,8 @@
         "private": "Private"
       }
     },
-    "viewGithub": "View on GitHub",
-    "visitLive": "Live demo",
+    "viewGithub": "Code on GitHub",
+    "visitLive": "Open the site",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -325,7 +327,7 @@
   },
   "order": {
     "title": "Hire Me",
-    "description": "Got a project idea? Fill out the form and I'll generate an order package ready to send by email. I'll quote after reviewing the details. Payment: 50% upfront, 50% on acceptance.",
+    "description": "Got an idea for a website or an app? Fill in the form and it will prepare a package with the details, which you then send me by email. I'll give you a quote once I've seen the details.",
     "preview": {
       "cta": "Fill out the form",
       "hint": "Click to open"
@@ -496,7 +498,7 @@
     "close": "Close Privacy Policy",
     "openLink": "Privacy Policy",
     "lastUpdatedLabel": "Last updated",
-    "lastUpdated": "24 August 2026",
+    "lastUpdated": "24 December 2026",
     "intro": "This Privacy Policy explains what happens to the data of people using verminew.github.io and its order form.",
     "puodoNote": "You may also lodge a complaint with the President of the Polish Personal Data Protection Office:",
     "sections": [
@@ -534,12 +536,11 @@
       {
         "title": "Hosting and external services",
         "paragraphs": [
-          "The site is hosted on GitHub Pages and loads fonts from Google Fonts. Your browser connects to these services when you open the site.",
+          "The site is hosted on GitHub Pages. Fonts are served from the site itself, so your browser does not connect to Google Fonts.",
           "External services process data under their own privacy policies. I do not use them for advertising or my own analytics."
         ],
         "list": [
           "GitHub Pages — website hosting; GitHub may process technical connection data, including IP address, for service security.",
-          "Google Fonts — font provider; a font request may include IP address and technical browser data.",
           "Proton Mail — email provider; it processes message content only after an email is sent to {{adminEmail}}."
         ]
       },
@@ -568,7 +569,7 @@
         "title": "Cookies and browser storage",
         "paragraphs": [
           "The site does not use its own advertising or analytics cookies.",
-          "GitHub Pages and Google Fonts may use their own technical mechanisms under their privacy policies."
+          "GitHub Pages may use its own technical mechanisms under its privacy policy."
         ]
       },
       {
@@ -593,7 +594,7 @@
       },
       "mobile": {
         "title": "Mobile Apps",
-        "description": "From PWAs running in the browser, through React Native, to native Android."
+        "description": "From PWAs running in the browser, through React Native, to native Android apps."
       }
     }
   },
@@ -601,7 +602,7 @@
     "title": "Contact",
     "social": {
       "title": "Where to find me",
-      "description": "Feel free to reach out through any of these"
+      "description": "Email is the simplest way to reach me. I'm also on GitHub, LinkedIn and Discord."
     },
     "info": {
       "title": "Good to know",
@@ -668,7 +669,7 @@
     "copyFailed": "Couldn't copy. Username: {{username}}",
     "language": {
       "available": "Polish language version available!",
-      "detected": "We noticed your browser uses Polish. This site is also available in Polish!",
+      "detected": "Your browser is set to Polish. This site is also available in Polish!",
       "settingsHint": "Click the settings icon in the bottom right to switch to Polish.",
       "dontShowAgain": "Don't show again",
       "understand": "Got it",
@@ -714,10 +715,6 @@
       {
         "question": "Will I get the source code?",
         "answer": "Yes — full code and copyright transfer on final payment. Do whatever you want with it."
-      },
-      {
-        "question": "How do I reach you?",
-        "answer": "Email (werminew@protonmail.com) or Discord. I usually reply within 24–48 hours, on workdays between 4 PM and 8 PM CET."
       }
     ]
   },
