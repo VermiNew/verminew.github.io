@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T07:24:51.675Z",
+  "lastUpdated": "2026-12-24T13:01:41.788Z",
   "username": "VermiNew",
   "repos": [
     {
@@ -229,38 +229,6 @@
       "status": "active"
     },
     {
-      "id": "Hook",
-      "title": "Hook",
-      "description": "A fast and useful Windows CLI prompt enhancer",
-      "technologies": [],
-      "language": "Unknown",
-      "githubUrl": "https://github.com/VermiNew/Hook",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-06-22T19:31:10.000Z",
-      "updatedAt": "2026-06-22T19:33:19.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
-      "id": "mardovae",
-      "title": "Mardovae",
-      "description": "Markdown refined for reading.",
-      "technologies": [],
-      "language": "Unknown",
-      "githubUrl": "https://github.com/VermiNew/mardovae",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-06-06T13:46:01.000Z",
-      "updatedAt": "2026-06-06T13:46:05.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
       "id": "TheFriendlyDesktopPet",
       "title": "TheFriendlyDesktopPet",
       "description": "",
@@ -280,22 +248,6 @@
       "status": "active"
     },
     {
-      "id": "beyond-junior",
-      "title": "Beyond Junior",
-      "description": "",
-      "technologies": [],
-      "language": "Unknown",
-      "githubUrl": "https://github.com/VermiNew/beyond-junior",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-05-30T13:38:55.000Z",
-      "updatedAt": "2026-05-30T13:39:00.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
       "id": "VermiNew",
       "title": "VermiNew",
       "description": "Config files for my GitHub profile.",
@@ -311,22 +263,6 @@
       "visibility": "public",
       "createdAt": "2022-12-04T09:28:26.000Z",
       "updatedAt": "2026-05-30T12:55:31.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
-      "id": "untitled-rhythm-game",
-      "title": "Untitled Rhythm Game",
-      "description": "A rhythm game controlled by your hands via camera",
-      "technologies": [],
-      "language": "Unknown",
-      "githubUrl": "https://github.com/VermiNew/untitled-rhythm-game",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-05-06T10:13:02.000Z",
-      "updatedAt": "2026-05-06T10:13:07.000Z",
       "priority": 3,
       "status": "active"
     },
