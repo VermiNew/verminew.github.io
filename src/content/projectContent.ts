@@ -21,8 +21,8 @@ interface ProjectOverride {
   copy?: Record<SupportedLanguage, ProjectCopy>;
 }
 
-/** Repositories that are not projects: the GitHub profile README and empty repositories. */
-const HIDDEN_PROJECTS = new Set(['VermiNew', 'PRIVATE_elias-llm']);
+/** Repositories that are not projects (the GitHub profile README). */
+const HIDDEN_PROJECTS = new Set(['VermiNew']);
 
 const PROJECTS: Record<string, ProjectOverride> = {
   'w-chrystusie': {

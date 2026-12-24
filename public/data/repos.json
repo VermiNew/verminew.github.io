@@ -169,30 +169,6 @@
       "status": "active"
     },
     {
-      "id": "PRIVATE_elias-llm",
-      "title": "PRIVATE_elias Llm",
-      "description": "",
-      "technologies": [
-        "CSS",
-        "HTML",
-        "JavaScript",
-        "PowerShell",
-        "Python",
-        "Shell",
-        "TypeScript"
-      ],
-      "language": "JavaScript",
-      "githubUrl": "https://github.com/VermiNew/PRIVATE_elias-llm",
-      "liveUrl": "",
-      "featured": false,
-      "archived": false,
-      "visibility": "public",
-      "createdAt": "2026-07-26T11:05:05.000Z",
-      "updatedAt": "2026-07-26T12:11:33.000Z",
-      "priority": 3,
-      "status": "active"
-    },
-    {
       "id": "energy-monitoring-system",
       "title": "Energy Monitoring System",
       "description": "",
