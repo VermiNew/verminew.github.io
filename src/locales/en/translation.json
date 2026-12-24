@@ -119,17 +119,6 @@
       "filterLanguages": "Languages",
       "filterTools": "Tools",
       "filterPlanned": "Planned",
-      "levels": {
-        "planned": "Planned",
-        "beginner": "Beginner",
-        "intermediate": "Intermediate",
-        "advanced": "Advanced",
-        "expert": "Expert",
-        "master": "Master",
-        "hobby": "Hobby",
-        "professional": "Professional",
-        "learning": "Learning"
-      },
       "categories": {
         "frontendCore": {
           "title": "Frontend basics",

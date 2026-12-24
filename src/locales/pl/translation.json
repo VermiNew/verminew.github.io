@@ -119,17 +119,6 @@
       "filterLanguages": "Języki",
       "filterTools": "Narzędzia",
       "filterPlanned": "Planowane",
-      "levels": {
-        "planned": "Planowane",
-        "beginner": "Początkujący",
-        "intermediate": "Średnio-zaawansowany",
-        "advanced": "Zaawansowany",
-        "expert": "Ekspert",
-        "master": "Mistrz",
-        "hobby": "Hobbystycznie",
-        "professional": "Zawodowo",
-        "learning": "Uczę się"
-      },
       "categories": {
         "frontendCore": {
           "title": "Frontend — podstawy",

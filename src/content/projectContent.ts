@@ -21,8 +21,8 @@ interface ProjectOverride {
   copy?: Record<SupportedLanguage, ProjectCopy>;
 }
 
-/** Repositories that are not projects (e.g. the GitHub profile README). */
-const HIDDEN_PROJECTS = new Set(['VermiNew']);
+/** Repositories that are not projects: the GitHub profile README and empty repositories. */
+const HIDDEN_PROJECTS = new Set(['VermiNew', 'PRIVATE_elias-llm']);
 
 const PROJECTS: Record<string, ProjectOverride> = {
   'w-chrystusie': {
@@ -123,7 +123,6 @@ const PROJECTS: Record<string, ProjectOverride> = {
   },
   myMaps: { title: 'myMaps' },
   TheFriendlyDesktopPet: { title: 'The Friendly Desktop Pet' },
-  'PRIVATE_elias-llm': { title: 'Elias LLM' },
 };
 
 /** English titles where the Polish one is language-specific. */

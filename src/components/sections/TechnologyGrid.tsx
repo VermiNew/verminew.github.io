@@ -42,22 +42,6 @@ const CATEGORY_FILTER_MAP: Record<CategoryFilter, string[]> = {
   planned: ['plannedSkills'],
 };
 
-type SkillLevel = 'learning' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'master' | 'hobby' | 'professional' | 'planned';
-
-/** How many of the four graph-paper squares are filled for each level. */
-const LEVEL_SQUARES: Record<SkillLevel, number> = {
-  planned: 0,
-  learning: 1,
-  hobby: 1,
-  beginner: 1,
-  intermediate: 2,
-  advanced: 3,
-  professional: 3,
-  expert: 4,
-  master: 4,
-};
-const MAX_SQUARES = 4;
-
 const FilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -105,15 +89,15 @@ const Rows = styled.ul`
 
 const Row = styled.li`
   display: grid;
-  grid-template-columns: 11rem 12.5rem minmax(0, 1fr);
+  grid-template-columns: 12rem minmax(0, 1fr);
   gap: 1.5rem;
   align-items: baseline;
   padding: 0.8rem 0;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.3rem 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
   }
 `;
 
@@ -132,73 +116,48 @@ const Name = styled.span`
   }
 `;
 
-const Level = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  white-space: nowrap;
-`;
-
-const Squares = styled.span`
-  display: inline-flex;
-  gap: 2px;
-  transform: translateY(0.05em);
-`;
-
-const Square = styled.span<{ $filled: boolean }>`
-  width: 10px;
-  height: 10px;
-  border: 1px solid ${({ theme }) => theme.colors.primary};
-  background: ${({ theme, $filled }) => $filled ? theme.colors.primary : 'transparent'};
-`;
-
 const SkillDescription = styled.span`
   color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.93rem;
   line-height: 1.5;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-column: 1 / -1;
-  }
 `;
 
 const technologies = {
   frontendCore: [
-    { id: 'html5', icon: <SiHtml5 />, level: 'advanced' as SkillLevel },
-    { id: 'css3', icon: <SiCss3 />, level: 'advanced' as SkillLevel },
-    { id: 'javascript', icon: <SiJavascript />, level: 'intermediate' as SkillLevel },
-    { id: 'typescript', icon: <SiTypescript />, level: 'intermediate' as SkillLevel }
+    { id: 'html5', icon: <SiHtml5 /> },
+    { id: 'css3', icon: <SiCss3 /> },
+    { id: 'javascript', icon: <SiJavascript /> },
+    { id: 'typescript', icon: <SiTypescript /> }
   ],
   frontendFrameworks: [
-    { id: 'react', icon: <SiReact />, level: 'learning' as SkillLevel },
-    { id: 'nextjs', icon: <SiNextdotjs />, level: 'learning' as SkillLevel },
-    { id: 'tailwindcss', icon: <SiTailwindcss />, level: 'learning' as SkillLevel },
-    { id: 'angular', icon: <SiAngular />, level: 'learning' as SkillLevel },
-    { id: 'bootstrap', icon: <SiBootstrap />, level: 'beginner' as SkillLevel }
+    { id: 'react', icon: <SiReact /> },
+    { id: 'nextjs', icon: <SiNextdotjs /> },
+    { id: 'tailwindcss', icon: <SiTailwindcss /> },
+    { id: 'angular', icon: <SiAngular /> },
+    { id: 'bootstrap', icon: <SiBootstrap /> }
   ],
   backendDb: [
-    { id: 'php', icon: <SiPhp />, level: 'beginner' as SkillLevel },
-    { id: 'mysql', icon: <SiMysql />, level: 'beginner' as SkillLevel }
+    { id: 'php', icon: <SiPhp /> },
+    { id: 'mysql', icon: <SiMysql /> }
   ],
   programming: [
-    { id: 'cpp', icon: <SiCplusplus />, level: 'intermediate' as SkillLevel },
-    { id: 'csharp', icon: <SiSharp />, level: 'intermediate' as SkillLevel },
-    { id: 'python', icon: <SiPython />, level: 'beginner' as SkillLevel },
-    { id: 'java', icon: <FaJava />, level: 'beginner' as SkillLevel }
+    { id: 'cpp', icon: <SiCplusplus /> },
+    { id: 'csharp', icon: <SiSharp /> },
+    { id: 'python', icon: <SiPython /> },
+    { id: 'java', icon: <FaJava /> }
   ],
   devTools: [
-    { id: 'git', icon: <SiGit />, level: 'intermediate' as SkillLevel },
-    { id: 'markdown', icon: <SiMarkdown />, level: 'advanced' as SkillLevel }
+    { id: 'git', icon: <SiGit /> },
+    { id: 'markdown', icon: <SiMarkdown /> }
   ],
   systemDevops: [
-    { id: 'powershell', icon: <VscTerminalPowershell />, level: 'intermediate' as SkillLevel },
-    { id: 'androidStudio', icon: <SiAndroidstudio />, level: 'beginner' as SkillLevel },
-    { id: 'batch', icon: <IoTerminal />, level: 'intermediate' as SkillLevel }
+    { id: 'powershell', icon: <VscTerminalPowershell /> },
+    { id: 'androidStudio', icon: <SiAndroidstudio /> },
+    { id: 'batch', icon: <IoTerminal /> }
   ],
   plannedSkills: [
-    { id: 'bash', icon: <SiGnubash />, level: 'planned' as SkillLevel }
+    { id: 'bash', icon: <SiGnubash /> }
   ]
 };
 
@@ -240,28 +199,17 @@ export const TechnologyGrid: React.FC = () => {
             <CategoryTitle>{t(`about.skills.categories.${category}.title`)}</CategoryTitle>
             <CategoryDescription>{t(`about.skills.categories.${category}.description`)}</CategoryDescription>
             <Rows>
-              {techs.map((tech) => {
-                const filled = LEVEL_SQUARES[tech.level];
-                return (
-                  <Row key={tech.id}>
-                    <Name>
-                      <span aria-hidden="true">{tech.icon}</span>
-                      {t(`about.skills.categories.${category}.skills.${tech.id}.name`)}
-                    </Name>
-                    <Level>
-                      <Squares aria-hidden="true">
-                        {Array.from({ length: MAX_SQUARES }, (_, index) => (
-                          <Square key={index} $filled={index < filled} />
-                        ))}
-                      </Squares>
-                      {t(`about.skills.levels.${tech.level}`)}
-                    </Level>
-                    <SkillDescription>
-                      {t(`about.skills.categories.${category}.skills.${tech.id}.description`)}
-                    </SkillDescription>
-                  </Row>
-                );
-              })}
+              {techs.map((tech) => (
+                <Row key={tech.id}>
+                  <Name>
+                    <span aria-hidden="true">{tech.icon}</span>
+                    {t(`about.skills.categories.${category}.skills.${tech.id}.name`)}
+                  </Name>
+                  <SkillDescription>
+                    {t(`about.skills.categories.${category}.skills.${tech.id}.description`)}
+                  </SkillDescription>
+                </Row>
+              ))}
             </Rows>
           </CategorySection>
         ))}
