@@ -22,7 +22,6 @@ import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { useAnimation } from '@/context/hooks/useAnimation';
 import { socialConfig } from '@/config/social';
-import JSZip from 'jszip';
 import { PrivacyPolicyModal } from '@/components/legal/PrivacyPolicyModal';
 
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -729,6 +728,7 @@ export const OrderSection: React.FC = () => {
   // ── Summary state ────────────────────────────────────────────────────────────
   const [orderId, setOrderId] = useState('');
   const [copied, setCopied] = useState(false);
+  const [zipFailed, setZipFailed] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
 
   // ── Confirm dialog state ───────────────────────────────────────────────────
@@ -957,21 +957,28 @@ export const OrderSection: React.FC = () => {
   const orderArchiveName = `zamowienie-${orderId}.zip`;
 
   const handleDownloadZip = useCallback(async () => {
-    const zip = new JSZip();
-    const payload: OrderPayload = {
-      id: orderId,
-      createdAt: new Date().toISOString(),
-      ...form,
-    };
-    zip.file(`zamowienie-${orderId}.json`, JSON.stringify(payload, null, 2));
-    files.forEach((file) => { zip.file(file.name, file); });
-    const blob = await zip.generateAsync({ type: 'blob' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = orderArchiveName;
-    a.click();
-    URL.revokeObjectURL(url);
+    setZipFailed(false);
+    try {
+      // Loaded only when someone actually downloads an order, not with the page.
+      const { default: JSZip } = await import('jszip');
+      const zip = new JSZip();
+      const payload: OrderPayload = {
+        id: orderId,
+        createdAt: new Date().toISOString(),
+        ...form,
+      };
+      zip.file(`zamowienie-${orderId}.json`, JSON.stringify(payload, null, 2));
+      files.forEach((file) => { zip.file(file.name, file); });
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = orderArchiveName;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setZipFailed(true);
+    }
   }, [orderId, form, files, orderArchiveName]);
 
   const handleOpenMailClient = useCallback(() => {
@@ -1696,6 +1703,7 @@ export const OrderSection: React.FC = () => {
                         <MdDownload style={{ marginRight: '0.5rem', verticalAlign: 'middle' }} />
                         {t('order.summary.downloadZip')}
                       </Button>
+                      {zipFailed && <FieldError role="alert">{t('order.summary.downloadError')}</FieldError>}
                     </DownloadRow>
 
                     <ActionGrid>

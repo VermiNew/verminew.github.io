@@ -42,10 +42,10 @@ const Container = styled(motion.div)<{ $isDark: boolean }>`
   max-width: 780px;
   margin: auto;
   padding: 2.5rem;
-  border-radius: 20px;
+  border-radius: 8px;
   background: ${({ theme, $isDark }) =>
     $isDark ? theme.colors.surface : theme.colors.background};
-  border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
+  border: 1px solid ${({ theme }) => theme.colors.border};
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
   position: relative;
   flex-shrink: 0;
@@ -110,7 +110,7 @@ const Body = styled.div`
   h3 {
     font-size: 1.05rem;
     font-weight: 700;
-    color: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.text};
     margin: 1.5rem 0 0.5rem 0;
   }
 

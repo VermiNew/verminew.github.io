@@ -33,7 +33,7 @@ async function generatePwaIcons(logoPath) {
       .toBuffer();
     const outputPath = path.join(FAVICON_OUTPUT_DIR, `logo${size}-maskable.png`);
     await sharp({
-      create: { width: size, height: size, channels: 4, background: '#0a1929' },
+      create: { width: size, height: size, channels: 4, background: '#14224a' },
     })
       .composite([{ input: logo, left: inset, top: inset }])
       .png({ compressionLevel: 9 })
@@ -42,25 +42,33 @@ async function generatePwaIcons(logoPath) {
   }
 }
 
+// Social card in the site's "squared notebook" style: graph paper, red margin
+// line, the name set large. Text uses Atkinson Hyperlegible Next when the font
+// is installed on the machine generating the card (falls back to Arial).
 async function generateSocialCard(logoPath) {
-  const logo = await sharp(logoPath).resize(250, 250, { fit: 'contain' }).png().toBuffer();
+  const width = 1200;
+  const height = 630;
+  const grid = 30;
+  const marginX = 250;
+  const lines = [];
+  for (let x = grid; x < width; x += grid) lines.push(`<line x1="${x}" y1="0" x2="${x}" y2="${height}"/>`);
+  for (let y = grid; y < height; y += grid) lines.push(`<line x1="0" y1="${y}" x2="${width}" y2="${y}"/>`);
+
+  const logo = await sharp(logoPath).resize(120, 120, { fit: 'contain' }).png().toBuffer();
+  const font = "'Atkinson Hyperlegible Next', Arial, sans-serif";
   const textLayer = Buffer.from(`
-    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#071526"/>
-          <stop offset="1" stop-color="#173b67"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="630" fill="url(#bg)"/>
-      <circle cx="170" cy="315" r="150" fill="#ffffff" fill-opacity="0.06"/>
-      <text x="365" y="270" fill="#ffffff" font-family="Arial, sans-serif" font-size="82" font-weight="700">VermiNew</text>
-      <text x="370" y="345" fill="#93c5fd" font-family="Arial, sans-serif" font-size="38">Developer Portfolio</text>
-      <text x="370" y="415" fill="#dbeafe" font-family="Arial, sans-serif" font-size="28">React · TypeScript · Web Development</text>
+    <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${width}" height="${height}" fill="#f7f9fc"/>
+      <g stroke="#2443c4" stroke-opacity="0.09" stroke-width="1.5">${lines.join('')}</g>
+      <line x1="${marginX}" y1="0" x2="${marginX}" y2="${height}" stroke="#d9466b" stroke-opacity="0.7" stroke-width="2"/>
+      <text x="${marginX + 48}" y="268" fill="#14224a" font-family="${font}" font-size="118" font-weight="800" letter-spacing="-5">Michał</text>
+      <text x="${marginX + 48}" y="386" fill="#14224a" font-family="${font}" font-size="118" font-weight="800" letter-spacing="-5">Oślizło</text>
+      <text x="${marginX + 52}" y="462" fill="#4b5875" font-family="${font}" font-size="34">Strony, aplikacje webowe, ESP32 i PowerShell</text>
+      <text x="${marginX + 52}" y="512" fill="#2443c4" font-family="${font}" font-size="30" font-weight="700">verminew.github.io</text>
     </svg>
   `);
   await sharp(textLayer)
-    .composite([{ input: logo, left: 45, top: 190 }])
+    .composite([{ input: logo, left: 65, top: 165 }])
     .png({ compressionLevel: 9 })
     .toFile(SOCIAL_CARD_PATH);
   console.log(`Generated social card: ${SOCIAL_CARD_PATH}`);

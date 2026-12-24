@@ -4,65 +4,104 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0a1929" />
+    <meta name="theme-color" content="#f7f9fc" />
     <title>404 — VermiNew</title>
     <style>
+      /* Same "squared notebook" look as the main site, without loading its bundle. */
       :root {
-        color-scheme: dark light;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color-scheme: light dark;
+        --paper: #f7f9fc;
+        --ink: #14224a;
+        --ink-soft: #4b5875;
+        --pen: #2443c4;
+        --margin: #d9466b;
+        --grid: rgb(36 67 196 / 8%);
+        font-family: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0d1830;
+          --ink: #e7ecf7;
+          --ink-soft: #a3b0cb;
+          --pen: #8fb0ff;
+          --margin: #f0809b;
+          --grid: rgb(143 176 255 / 7%);
+        }
       }
 
       body {
         min-height: 100vh;
         margin: 0;
         display: grid;
-        place-items: center;
-        background: #0a1929;
-        color: #e2e8f0;
+        align-items: center;
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: var(--ink);
+        --line: max(1rem, calc(50vw - 24rem));
+      }
+
+      /* Notebook margin line running the full height of the page. */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: var(--line);
+        width: 1px;
+        background: var(--margin);
       }
 
       main {
-        width: min(34rem, calc(100% - 2rem));
-        padding: 2rem;
-        text-align: center;
-        border: 1px solid #334155;
-        border-radius: 1rem;
-        background: #10243a;
-        box-shadow: 0 1rem 3rem rgb(0 0 0 / 30%);
+        padding: 3rem 1.25rem 3rem calc(var(--line) + 2rem);
       }
 
       h1 {
-        margin: 0 0 0.75rem;
-        font-size: clamp(2rem, 8vw, 4rem);
-        color: #60a5fa;
+        margin: 0;
+        font-size: clamp(4.5rem, 18vw, 9rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
       }
 
       p {
-        line-height: 1.6;
+        max-width: 34ch;
+        margin: 1.5rem 0 0;
+        font-size: 1.15rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
       }
 
       a {
         display: inline-block;
-        margin-top: 1rem;
-        padding: 0.75rem 1.25rem;
-        border-radius: 0.6rem;
-        background: #2563eb;
-        color: white;
+        margin-top: 2rem;
+        padding: 0.8rem 1.25rem;
+        border-radius: 6px;
+        background: var(--pen);
+        color: var(--paper);
         font-weight: 700;
         text-decoration: none;
       }
 
+      a:hover {
+        background: var(--ink);
+      }
+
       a:focus-visible {
-        outline: 3px solid #f8fafc;
-        outline-offset: 4px;
+        outline: 2px solid var(--pen);
+        outline-offset: 3px;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>404</h1>
-      <p>Ta strona nie istnieje. The requested page could not be found.</p>
-      <a href="/?lang=pl">Wróć do portfolio / Return home</a>
+      <p lang="pl">Tej strony nie ma. Może link jest stary albo zawiera literówkę.</p>
+      <p lang="en">This page doesn't exist. The link may be old or mistyped.</p>
+      <a href="/">Wróć na stronę główną / Back to the home page</a>
     </main>
   </body>
 </html>

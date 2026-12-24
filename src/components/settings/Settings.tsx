@@ -200,16 +200,12 @@ const PreferencesContainer = styled.div`
 
 const PreferenceItem = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem;
-  background: ${({ theme }) => theme.colors.background}40;
-  border-radius: 0.5rem;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.background}60;
-  }
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
 const PreferenceLabel = styled.label`
@@ -519,7 +515,6 @@ const Settings: React.FC = () => {
                   <PreferencesContainer>
                     <PreferenceItem>
                       <PreferenceLabel htmlFor="motion-preference-select">
-                        <FiZap aria-hidden="true" />
                         {t('settings.preferences.motionPreference')}
                       </PreferenceLabel>
                       <PreferenceSelect
@@ -535,7 +530,6 @@ const Settings: React.FC = () => {
                     </PreferenceItem>
                     <PreferenceItem>
                       <PreferenceLabel htmlFor="smooth-scroll-switch">
-                        <FiZap aria-hidden="true" />
                         {t('settings.preferences.smoothScroll')}
                       </PreferenceLabel>
                       <Switch

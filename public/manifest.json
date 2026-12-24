@@ -4,7 +4,6 @@
   "name": "Michał Oślizło — VermiNew",
   "description": "Portfolio programistyczne Michała Oślizło: projekty, umiejętności i kontakt.",
   "lang": "pl",
-  "id": "/",
   "icons": [
     {
       "src": "/assets/favicons/logo64.png",
@@ -45,6 +44,6 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#f7f9fc",
+  "background_color": "#f7f9fc"
 }
