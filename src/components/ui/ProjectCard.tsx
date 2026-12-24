@@ -5,6 +5,7 @@ import { SiGithub } from 'react-icons/si';
 import { HiExternalLink } from 'react-icons/hi';
 import { Repo } from '@/types/repo';
 import { FONT_MONO } from '@/styles/GlobalStyle';
+import { ProjectVisual } from '@/components/ui/ProjectVisual';
 
 /**
  * One project. "featured" is a wide sheet with the reason it was picked;
@@ -192,6 +193,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, variant = 'co
 
   return (
     <Card $featured={featured}>
+      {featured && <ProjectVisual id={project.id} title={project.title} />}
       <Main>
         <Title $featured={featured}>
           {project.title}

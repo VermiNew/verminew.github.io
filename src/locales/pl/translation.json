@@ -280,7 +280,13 @@
     "noResults": "Żaden projekt nie pasuje do wybranych filtrów.",
     "clearFilters": "Wyczyść filtry",
     "categoryLabel": "Kategoria",
-    "technologiesLabel": "Technologie"
+    "technologiesLabel": "Technologie",
+    "visuals": {
+      "screenshot": "Zrzut ekranu: {{title}}",
+      "bridge": "Schemat: ESP32 jako master połączony przez UART z płytką STM32 Blue Pill, która steruje GPIO, ADC, PWM, I2C, SPI, EEPROM i przerwaniami",
+      "bridgeProtocol": "protokół ASCII z sumą kontrolną CRC16",
+      "wintonomy": "Struktura Wintonomy: skrypt wintonomy.ps1, folder config i moduły apps, core, dev, system oraz ui"
+    }
   },
   "settings": {
     "title": "Ustawienia",

@@ -279,7 +279,13 @@
     "noResults": "No projects match the selected filters.",
     "clearFilters": "Clear filters",
     "categoryLabel": "Category",
-    "technologiesLabel": "Technologies"
+    "technologiesLabel": "Technologies",
+    "visuals": {
+      "screenshot": "Screenshot: {{title}}",
+      "bridge": "Diagram: an ESP32 master connected over UART to an STM32 Blue Pill that controls GPIO, ADC, PWM, I2C, SPI, EEPROM and interrupts",
+      "bridgeProtocol": "ASCII protocol with a CRC16 checksum",
+      "wintonomy": "Wintonomy layout: the wintonomy.ps1 script, a config folder and apps, core, dev, system and ui modules"
+    }
   },
   "settings": {
     "title": "Settings",

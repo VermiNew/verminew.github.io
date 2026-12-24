@@ -31,6 +31,7 @@ Zmiany poniżej przygotowują kod źródłowy do wydania `1.0.0`. Wydanie nie je
 - Treści: ręcznie pisane opisy projektów PL/EN są faktycznie używane, nowe wyróżnione projekty (W Chrystusie, ESP32 ↔ STM32 Bridge, Wintonomy), usunięte powtórzenia i poziomy umiejętności, poprawiona polszczyzna.
 - Polityka prywatności nie wspomina już Google Fonts (fonty są na stronie).
 - Zdjęcie na granatowym tle zamiast czarnego, nowa grafika do udostępniania, strona 404 i ikony maskowalne w stylu strony.
+- Wyróżnione projekty mają obrazki: zrzut ekranu W Chrystusie oraz schematy ESP32 ↔ STM32 i struktury Wintonomy w kolorach motywu.
 - Biblioteka ZIP ładuje się dopiero przy pobieraniu zamówienia; błąd pobierania jest pokazywany w formularzu.
 - TypeScript korzysta z prawidłowych project references i nie emituje plików pomocniczych obok źródeł.
 - Formularz zlecenia został podzielony na mniejsze moduły i komponenty kroków.

@@ -30,11 +30,11 @@ const PROJECTS: Record<string, ProjectOverride> = {
     liveUrl: 'https://w-chrystusie.pl/',
     copy: {
       pl: {
-        description: 'Katolicka aplikacja webowa: modlitwy, śpiewnik, Pismo Święte i różaniec w jednym miejscu.',
+        description: 'Katolicka aplikacja webowa: modlitwy, Pismo Święte, brewiarz, śpiewnik, różaniec, koronka i kalendarz liturgiczny w jednym miejscu.',
         featuredReason: 'Działa publicznie pod w-chrystusie.pl. Dużo treści, którą trzeba było poukładać tak, żeby czytało się ją spokojnie i wygodnie.',
       },
       en: {
-        description: 'A Catholic web app: prayers, a songbook, the Bible and the rosary in one place.',
+        description: 'A Catholic web app: prayers, the Bible, the Liturgy of the Hours, a songbook, the rosary, the Divine Mercy Chaplet and a liturgical calendar in one place.',
         featuredReason: 'Live at w-chrystusie.pl. A lot of content that had to be organised so it reads calmly and comfortably.',
       },
     },
