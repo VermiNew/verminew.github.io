@@ -12,7 +12,7 @@
     "skills": "Skills",
     "projects": "Projects",
     "services": "Services",
-    "order": "Hire Me",
+    "order": "Hire me",
     "faq": "FAQ",
     "contact": "Contact",
     "homeLabel": "VermiNew — go to the top of the page",
@@ -22,7 +22,7 @@
     "close": "Close menu"
   },
   "brand": {
-    "logo": "VermiNew Logo",
+    "logo": "VermiNew logo",
     "name": "VermiNew"
   },
   "hero": {
@@ -40,7 +40,7 @@
     }
   },
   "about": {
-    "title": "About Me",
+    "title": "About me",
     "imageAlt": "Portrait of Michał Oślizło (VermiNew)",
     "name": "Michał Oślizło",
     "intro": "I'm Michał, a computer science student from south-eastern Poland. I've been programming since technical school, and I publish what I build under the name VermiNew.",
@@ -50,16 +50,8 @@
       "description": "Ver — version, Mi — Michał, New — always learning something new. In short: always a new version of myself."
     },
     "birthInfo": "Born in October 2006",
-    "profiles": {
-      "title": "Profiles",
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "discord": "Discord",
-      "email": "Email",
-      "externalLabel": "{{profile}} — opens in a new tab"
-    },
     "background": {
-      "title": "About Me",
+      "title": "About me",
       "education": {
         "title": "Education",
         "current": "Computer science studies (ongoing)",
@@ -106,13 +98,12 @@
       }
     },
     "order": {
-      "button": "Hire Me",
+      "button": "Hire me",
       "tooltip": "Tell me about your idea"
     },
     "skills": {
       "title": "Skills",
       "description": "Technologies I actually work with",
-      "aiNote": "I use AI as a tool — it lets me build things beyond my current experience and learn along the way.",
       "filterAll": "All",
       "filterFrontend": "Frontend",
       "filterBackend": "Backend",
@@ -215,12 +206,16 @@
             "markdown": {
               "name": "Markdown",
               "description": "Documentation and text formatting"
+            },
+            "androidStudio": {
+              "name": "Android Studio",
+              "description": "Mobile application development basics"
             }
           }
         },
         "systemDevops": {
           "title": "System and automation",
-          "description": "Scripting and system tools",
+          "description": "Scripts and Windows automation",
           "skills": {
             "powershell": {
               "name": "PowerShell",
@@ -229,10 +224,6 @@
             "batch": {
               "name": "Batch",
               "description": "Windows scripting and task automation"
-            },
-            "androidStudio": {
-              "name": "Android Studio",
-              "description": "Mobile application development basics"
             }
           }
         },
@@ -277,7 +268,7 @@
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "fullstack": "Full Stack",
+      "fullstack": "Full stack",
       "tools": "Tools",
       "ai": "AI-Powered"
     },
@@ -306,8 +297,8 @@
       "system": "System"
     },
     "preferences": {
-      "reducedMotion": "Reduced Motion",
-      "smoothScroll": "Smooth Scrolling",
+      "reducedMotion": "Reduced motion",
+      "smoothScroll": "Smooth scrolling",
       "motionPreference": "Animations",
       "motionSystem": "System default",
       "motionFull": "Full",
@@ -315,7 +306,7 @@
     }
   },
   "order": {
-    "title": "Hire Me",
+    "title": "Hire me",
     "description": "Got an idea for a website or an app? Fill in the form and it will prepare a package with the details, which you then send me by email. I'll give you a quote once I've seen the details.",
     "preview": {
       "cta": "Fill out the form",
@@ -441,7 +432,7 @@
       ],
       "rodoConsent": "I have read the form privacy information.",
       "rodoConsentBefore": "I have read the ",
-      "rodoConsentLink": "Privacy Policy",
+      "rodoConsentLink": "privacy policy",
       "rodoConsentAfter": " and understand that form data is not sent automatically.",
       "rodoRequired": "Please confirm that you have read the privacy information",
       "draftRestored": "A form draft saved in this session has been restored.",
@@ -483,9 +474,9 @@
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "close": "Close Privacy Policy",
-    "openLink": "Privacy Policy",
+    "title": "Privacy policy",
+    "close": "Close privacy policy",
+    "openLink": "Privacy policy",
     "lastUpdatedLabel": "Last updated",
     "lastUpdated": "24 December 2026",
     "intro": "This Privacy Policy explains what happens to the data of people using verminew.github.io and its order form.",
@@ -574,15 +565,15 @@
     "subtitle": "What can I build for you?",
     "items": {
       "web": {
-        "title": "Websites & Web Apps",
+        "title": "Websites and web apps",
         "description": "Sites, dashboards, forms — I pick the right tech for the job. Fast, responsive, works on every screen."
       },
       "desktop": {
-        "title": "Desktop Apps",
+        "title": "Desktop apps",
         "description": "Windows apps (and cross-platform if needed). Internal tools, automation, whatever you need on a computer."
       },
       "mobile": {
-        "title": "Mobile Apps",
+        "title": "Mobile apps",
         "description": "From PWAs running in the browser, through React Native, to native Android apps."
       }
     }
@@ -643,11 +634,11 @@
     "switchTo": "Switch to Polish",
     "reloadMessage": "Loading new language...",
     "settings": {
-      "title": "Language Settings",
-      "select": "Select Language",
+      "title": "Language settings",
+      "select": "Select language",
       "en": "English",
       "pl": "Polish",
-      "current": "Current Language"
+      "current": "Current language"
     }
   },
   "notifications": {
@@ -667,7 +658,7 @@
     "regionLabel": "Notifications"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
+    "title": "Frequently asked questions",
     "questions": [
       {
         "question": "How much does a website cost?",

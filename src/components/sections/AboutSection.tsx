@@ -2,17 +2,13 @@ import React from 'react';
 import styled from 'styled-components';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
-import { SiGithub, SiDiscord, SiLinkedin } from 'react-icons/si';
-import { MdEmail } from 'react-icons/md';
 import { useTranslation } from 'react-i18next';
 import { useAnimation } from '@/context/hooks/useAnimation';
-import { getSocialUrl, socialConfig } from '@/config/social';
-import { useToast } from '@/context/hooks/useToast';
 
 /**
  * "About" laid out as a notebook page: portrait with a caption, intro text,
  * then facts as ruled rows (label on the left, content on the right) and
- * the work conditions on a separate sheet.
+ * the work conditions on a separate sheet. Contact links live in the Contact section.
  */
 
 const Intro = styled.div`
@@ -146,64 +142,14 @@ const SheetFooter = styled.div`
   border-top: 1px dashed ${({ theme }) => theme.colors.border};
 `;
 
-const Profiles = styled.div`
-  margin-top: 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-`;
-
-const ProfilesTitle = styled.h3`
-  font-size: 1rem;
-  margin-right: 0.5rem;
-`;
-
-const ProfileLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.2rem 0;
-  background: none;
-  border: none;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.link};
-  text-decoration: underline;
-  text-decoration-color: ${({ theme }) => `${theme.colors.link}55`};
-  text-underline-offset: 0.25em;
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.text};
-    text-decoration-color: currentColor;
-  }
-
-  svg {
-    width: 1.05em;
-    height: 1.05em;
-  }
-`;
-
 export const AboutSection: React.FC = () => {
   const { t } = useTranslation();
   const { reducedMotion, smoothScroll } = useAnimation();
-  const { showToast } = useToast();
 
   const scrollToOrder = () => {
     const element = document.querySelector('#order');
     if (element) {
       element.scrollIntoView({ behavior: reducedMotion || !smoothScroll ? 'auto' : 'smooth' });
-    }
-  };
-
-  const copyDiscordUsername = async () => {
-    try {
-      await navigator.clipboard.writeText(socialConfig.discord.username);
-      showToast(t('notifications.discordCopied'), 'success');
-    } catch {
-      showToast(
-        t('notifications.copyFailed', { username: socialConfig.discord.username }),
-        'error'
-      );
     }
   };
 
@@ -292,41 +238,6 @@ export const AboutSection: React.FC = () => {
           <Button onClick={scrollToOrder}>{t('about.order.button')}</Button>
         </SheetFooter>
       </Sheet>
-
-      <Profiles>
-        <ProfilesTitle>{t('about.profiles.title')}</ProfilesTitle>
-        <ProfileLink
-          href={getSocialUrl('github')}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('about.profiles.externalLabel', { profile: t('about.profiles.github') })}
-        >
-          <SiGithub aria-hidden="true" />
-          {t('about.profiles.github')}
-        </ProfileLink>
-        <ProfileLink
-          as="button"
-          type="button"
-          onClick={copyDiscordUsername}
-          aria-label={t('contact.copyDiscord')}
-        >
-          <SiDiscord aria-hidden="true" />
-          {t('about.profiles.discord')}
-        </ProfileLink>
-        <ProfileLink
-          href={getSocialUrl('linkedin')}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('about.profiles.externalLabel', { profile: t('about.profiles.linkedin') })}
-        >
-          <SiLinkedin aria-hidden="true" />
-          {t('about.profiles.linkedin')}
-        </ProfileLink>
-        <ProfileLink href={getSocialUrl('email')} aria-label={t('about.profiles.email')}>
-          <MdEmail aria-hidden="true" />
-          {t('about.profiles.email')}
-        </ProfileLink>
-      </Profiles>
     </Section>
   );
 };

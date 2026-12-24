@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
       <FooterWrapper>
         <Container>
           <Inner>
-            <Copyright>© {CURRENT_YEAR} Michał Oślizło / VermiNew</Copyright>
+            <Copyright>© {CURRENT_YEAR} Michał Oślizło</Copyright>
             <Right>
               <Links>
                 <FooterLink href={socialConfig.email.url} aria-label={t('footer.sendEmail')}>

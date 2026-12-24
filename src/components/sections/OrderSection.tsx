@@ -94,18 +94,21 @@ const Description = styled.p`
 
 const EntrySheet = styled.div`
   margin-top: 2rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
   padding: 1.75rem 2rem;
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 6px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: minmax(0, 1fr);
     padding: 1.4rem 1.25rem;
+
+    & > button {
+      width: 100%;
+    }
   }
 `;
 
@@ -989,15 +992,13 @@ export const OrderSection: React.FC = () => {
       <Description>{t('order.description')}</Description>
 
       <EntrySheet>
-        <div>
-          <StepsList aria-label={t('order.form.stepLabel', { current: 1, total: TOTAL_STEPS })}>
-            <li>{t('order.form.stepBasic')}</li>
-            <li>{t('order.form.stepContact')}</li>
-            <li>{t('order.form.stepProject')}</li>
-            <li>{t('order.form.stepDetails')}</li>
-            <li>{t('order.form.stepExtras')}</li>
-          </StepsList>
-        </div>
+        <StepsList aria-label={t('order.form.stepLabel', { current: 1, total: TOTAL_STEPS })}>
+          <li>{t('order.form.stepBasic')}</li>
+          <li>{t('order.form.stepContact')}</li>
+          <li>{t('order.form.stepProject')}</li>
+          <li>{t('order.form.stepDetails')}</li>
+          <li>{t('order.form.stepExtras')}</li>
+        </StepsList>
         <Button ref={previewButtonRef} size="large" onClick={openModal}>
           <MdEdit aria-hidden="true" />
           {t('order.preview.cta')}

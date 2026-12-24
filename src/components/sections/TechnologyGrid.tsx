@@ -149,11 +149,11 @@ const technologies = {
   ],
   devTools: [
     { id: 'git', icon: <SiGit /> },
-    { id: 'markdown', icon: <SiMarkdown /> }
+    { id: 'markdown', icon: <SiMarkdown /> },
+    { id: 'androidStudio', icon: <SiAndroidstudio /> }
   ],
   systemDevops: [
     { id: 'powershell', icon: <VscTerminalPowershell /> },
-    { id: 'androidStudio', icon: <SiAndroidstudio /> },
     { id: 'batch', icon: <IoTerminal /> }
   ],
   plannedSkills: [

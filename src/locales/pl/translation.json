@@ -50,14 +50,6 @@
       "description": "Ver — version, Mi — Michał, New — ciągła nauka nowych rzeczy. Krótko: zawsze jakaś nowa wersja siebie."
     },
     "birthInfo": "Urodzony w październiku 2006",
-    "profiles": {
-      "title": "Profile",
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "discord": "Discord",
-      "email": "Email",
-      "externalLabel": "{{profile}} — otwiera się w nowej karcie"
-    },
     "background": {
       "title": "O sobie",
       "education": {
@@ -112,7 +104,6 @@
     "skills": {
       "title": "Umiejętności",
       "description": "Technologie, z którymi faktycznie pracuję",
-      "aiNote": "Używam AI jako narzędzia — to pozwala mi robić rzeczy, które technicznie wykraczają poza moje obecne doświadczenie, i przy okazji się uczyć.",
       "filterAll": "Wszystkie",
       "filterFrontend": "Frontend",
       "filterBackend": "Backend",
@@ -215,12 +206,16 @@
             "markdown": {
               "name": "Markdown",
               "description": "Dokumentacja i formatowanie tekstu"
+            },
+            "androidStudio": {
+              "name": "Android Studio",
+              "description": "Podstawy tworzenia aplikacji mobilnych"
             }
           }
         },
         "systemDevops": {
           "title": "System i automatyzacja",
-          "description": "Skrypty i narzędzia systemowe",
+          "description": "Skrypty i automatyzacja Windowsa",
           "skills": {
             "powershell": {
               "name": "PowerShell",
@@ -229,10 +224,6 @@
             "batch": {
               "name": "Batch",
               "description": "Skrypty Windows, automatyzacja zadań"
-            },
-            "androidStudio": {
-              "name": "Android Studio",
-              "description": "Podstawy tworzenia aplikacji mobilnych"
             }
           }
         },
@@ -443,7 +434,7 @@
       ],
       "rodoConsent": "Zapoznałem/-am się z zasadami prywatności formularza.",
       "rodoConsentBefore": "Zapoznałem/-am się z ",
-      "rodoConsentLink": "Polityką Prywatności",
+      "rodoConsentLink": "Polityką prywatności",
       "rodoConsentAfter": " i rozumiem, że dane z formularza nie są wysyłane automatycznie.",
       "rodoRequired": "Potwierdzenie zapoznania się z zasadami jest wymagane",
       "draftRestored": "Przywrócono szkic formularza zapisany w tej sesji.",
@@ -485,12 +476,12 @@
     }
   },
   "privacy": {
-    "title": "Polityka Prywatności",
-    "close": "Zamknij Politykę Prywatności",
-    "openLink": "Polityka Prywatności",
+    "title": "Polityka prywatności",
+    "close": "Zamknij politykę prywatności",
+    "openLink": "Polityka prywatności",
     "lastUpdatedLabel": "Ostatnia aktualizacja",
     "lastUpdated": "24 grudnia 2026",
-    "intro": "Ta Polityka Prywatności opisuje, co dzieje się z danymi osób korzystających ze strony verminew.github.io oraz formularza zlecenia.",
+    "intro": "Ta polityka prywatności opisuje, co dzieje się z danymi osób korzystających ze strony verminew.github.io oraz formularza zlecenia.",
     "puodoNote": "Możesz również wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych:",
     "sections": [
       {
@@ -669,7 +660,7 @@
     "regionLabel": "Powiadomienia"
   },
   "faq": {
-    "title": "Najczęściej zadawane pytania",
+    "title": "Częste pytania",
     "questions": [
       {
         "question": "Ile kosztuje strona internetowa?",

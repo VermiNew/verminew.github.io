@@ -162,6 +162,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, variant = 'co
   const slug = repoSlug(project.githubUrl);
   const hasStats = (project.stars ?? 0) > 0 || (project.forks ?? 0) > 0;
   const technologies = project.technologies.join(', ');
+  // The portfolio links to itself; a "visit" link there would just reload the page.
+  const liveUrl = project.liveUrl && new URL(project.liveUrl).origin !== window.location.origin ? project.liveUrl : undefined;
 
   const links = (
     <Links>
@@ -174,9 +176,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, variant = 'co
         <SiGithub aria-hidden="true" />
         {t('projects.viewGithub')}
       </Link>
-      {project.liveUrl && (
+      {liveUrl && (
         <Link
-          href={project.liveUrl}
+          href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${t('projects.visitLive')}: ${project.title}`}
@@ -205,12 +207,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, variant = 'co
       <Side $featured={featured}>
         {featured ? (
           <Meta>
-            {project.category && (
-              <div>
-                <dt>{t('projects.categoryLabel')}</dt>
-                <dd>{t(`projects.categories.${project.category}`)}</dd>
-              </div>
-            )}
             {technologies && (
               <div>
                 <dt>{t('projects.technologiesLabel')}</dt>
