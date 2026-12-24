@@ -295,7 +295,9 @@
     "loadError": "Projects could not be loaded.",
     "retry": "Try again",
     "noResults": "No projects match the selected filters.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "categoryLabel": "Category",
+    "technologiesLabel": "Technologies"
   },
   "settings": {
     "title": "Settings",

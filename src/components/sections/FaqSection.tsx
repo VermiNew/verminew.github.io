@@ -1,114 +1,78 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FiChevronDown } from 'react-icons/fi';
 import { Section } from '@/components/layout/Section';
-import { SectionTitle } from '@/components/ui/SectionTitle';
-import { useAnimation } from '@/context/hooks/useAnimation';
-import { useTheme } from '@/context/hooks/useTheme';
-import { isDarkTheme } from '@/utils/themeUtils';
 import { isRecord } from '@/utils/translationValues';
 
+/** Questions as a ruled list; one answer open at a time. */
+
 const FaqList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: 52rem;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
-const FaqItem = styled(motion.div)<{ $isDark: boolean; $isOpen: boolean }>`
-  background: ${({ theme, $isDark }) => $isDark
-    ? `${theme.colors.surface}80`
-    : `${theme.colors.background}80`
-  };
-  border-radius: 12px;
-  border: 1px solid ${({ theme, $isOpen }) =>
-    $isOpen ? theme.colors.primary : `${theme.colors.primary}15`};
-  overflow: hidden;
-  transition: border-color ${({ theme }) => theme.transitions.default};
-
-  &:hover {
-    border-color: ${({ theme }) => `${theme.colors.primary}50`};
-  }
+const FaqItem = styled.div`
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
-const QuestionButton = styled.button<{ $isOpen: boolean }>`
+const QuestionButton = styled.button`
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
+  gap: 1.5rem;
+  padding: 1.05rem 0;
   background: none;
   border: none;
-  cursor: pointer;
   text-align: left;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: ${({ theme, $isOpen }) =>
-    $isOpen ? theme.colors.primary : theme.colors.text};
-  transition: color ${({ theme }) => theme.transitions.default};
+  font-size: 1.07rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.text};
 
   &:hover {
-    color: ${({ theme }) => theme.colors.primary};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: -2px;
-    border-radius: 12px;
+    color: ${({ theme }) => theme.colors.link};
   }
 `;
 
-const ChevronIcon = styled(motion.span)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1.25rem;
-  color: ${({ theme }) => theme.colors.primary};
+const Sign = styled.span<{ $isOpen: boolean }>`
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  transform: translateY(1px);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    transition: transform ${({ theme }) => theme.transitions.default};
+  }
+
+  &::after {
+    transform: rotate(${({ $isOpen }) => ($isOpen ? '0deg' : '90deg')});
+  }
 `;
 
 const AnswerWrapper = styled(motion.div)`
   overflow: hidden;
 `;
 
-const AnswerContent = styled.div`
-  padding: 0 1.5rem 1.25rem;
-  font-size: 0.95rem;
-  line-height: 1.7;
+const AnswerContent = styled.p`
+  padding: 0 2.5rem 1.3rem 0;
+  max-width: 64ch;
   color: ${({ theme }) => theme.colors.textSecondary};
+  line-height: 1.65;
+  white-space: pre-line;
 `;
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut'
-    }
-  }
-};
 
 export const FaqSection: React.FC = () => {
   const { t } = useTranslation();
-  const { reducedMotion } = useAnimation();
-  const { themeMode } = useTheme();
-  const isDark = useMemo(() => isDarkTheme(themeMode), [themeMode]);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const rawQuestions = t('faq.questions', { returnObjects: true }) as unknown;
@@ -117,64 +81,42 @@ export const FaqSection: React.FC = () => {
         isRecord(item) && typeof item.question === 'string' && typeof item.answer === 'string')
     : [];
 
-  const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <Section id="faq">
-      <SectionTitle>{t('faq.title')}</SectionTitle>
-      <motion.div
-        variants={!reducedMotion ? containerVariants : undefined}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-50px' }}
-      >
-        <FaqList>
-          {questions.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <FaqItem
-                key={index}
-                $isDark={isDark}
-                $isOpen={isOpen}
-                variants={!reducedMotion ? itemVariants : undefined}
+    <Section id="faq" title={t('faq.title')}>
+      <FaqList>
+        {questions.map((faq, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <FaqItem key={faq.question}>
+              <QuestionButton
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-answer-${index}`}
+                id={`faq-question-${index}`}
               >
-                <QuestionButton
-                  $isOpen={isOpen}
-                  onClick={() => handleToggle(index)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
-                  id={`faq-question-${index}`}
-                >
-                  {faq.question}
-                  <ChevronIcon
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
+                {faq.question}
+                <Sign $isOpen={isOpen} aria-hidden="true" />
+              </QuestionButton>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <AnswerWrapper
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
                   >
-                    <FiChevronDown aria-hidden="true" />
-                  </ChevronIcon>
-                </QuestionButton>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <AnswerWrapper
-                      id={`faq-answer-${index}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${index}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    >
-                      <AnswerContent>{faq.answer}</AnswerContent>
-                    </AnswerWrapper>
-                  )}
-                </AnimatePresence>
-              </FaqItem>
-            );
-          })}
-        </FaqList>
-      </motion.div>
+                    <AnswerContent>{faq.answer}</AnswerContent>
+                  </AnswerWrapper>
+                )}
+              </AnimatePresence>
+            </FaqItem>
+          );
+        })}
+      </FaqList>
     </Section>
   );
 };

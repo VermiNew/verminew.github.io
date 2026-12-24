@@ -1,274 +1,234 @@
 import React from 'react';
-import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import styled, { css } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { SiGithub } from 'react-icons/si';
 import { HiExternalLink } from 'react-icons/hi';
 import { Repo } from '@/types/repo';
+import { FONT_MONO } from '@/styles/GlobalStyle';
+
+/**
+ * One project. "featured" is a wide sheet with the reason it was picked;
+ * "compact" is a ruled entry for the long list of other repositories.
+ * Every repository here is public, so the visibility tag is not shown.
+ */
 
 interface ProjectCardProps {
   project: Repo;
+  variant?: 'featured' | 'compact';
 }
 
-const Card = styled(motion.article)<{ $featured?: boolean }>`
-  background: ${({ theme }) => theme.colors.surface};
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: ${({ theme }) => theme.shadows.medium};
-  transition: all ${({ theme }) => theme.transitions.default};
-  border: 2px solid ${({ theme, $featured }) => 
-    $featured ? theme.colors.primary : `${theme.colors.primary}10`};
-  height: 100%;
-  width: 100%;
+const Card = styled.article<{ $featured: boolean }>`
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
+  height: 100%;
+  min-width: 0;
 
-  ${({ $featured }) => $featured && `
-    order: -1;
+  ${({ $featured, theme }) => $featured ? css`
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    gap: 0.75rem 2.5rem;
+    padding: 1.75rem 2rem;
+    background: ${theme.colors.surface};
+    border: 1px solid ${theme.colors.border};
+    border-radius: 6px;
+
+    @media (max-width: ${theme.breakpoints.tablet}) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.4rem 1.25rem;
+    }
+  ` : css`
+    padding: 1.25rem 0 1.4rem;
+    border-top: 1px solid ${theme.colors.border};
   `}
+`;
 
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: ${({ theme }) => theme.shadows.large};
-    border-color: ${({ theme, $featured }) => 
-      $featured ? theme.colors.accent : `${theme.colors.primary}30`};
+const Main = styled.div`
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+`;
+
+const Title = styled.h4<{ $featured: boolean }>`
+  font-size: ${({ $featured }) => $featured ? '1.55rem' : '1.1rem'};
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+`;
+
+const RepoName = styled.span`
+  display: block;
+  margin-top: 0.2rem;
+  font-family: ${FONT_MONO};
+  font-size: 0.8rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  overflow-wrap: anywhere;
+`;
+
+const Description = styled.p<{ $featured: boolean }>`
+  margin-top: 0.7rem;
+  max-width: 60ch;
+  font-size: ${({ $featured }) => $featured ? '1.02rem' : '0.93rem'};
+  line-height: 1.55;
+  color: ${({ theme, $featured }) => $featured ? theme.colors.text : theme.colors.textSecondary};
+`;
+
+const Reason = styled.p`
+  margin-top: 0.75rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid ${({ theme }) => theme.colors.accent};
+  max-width: 60ch;
+  font-size: 0.92rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+`;
+
+const Side = styled.div<{ $featured: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+  ${({ $featured }) => !$featured && css`
+    margin-top: auto;
+    padding-top: 0.8rem;
+    gap: 0.6rem;
+  `}
+`;
+
+const Meta = styled.dl`
+  display: grid;
+  gap: 0.4rem;
+
+  div {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  dt {
+    color: ${({ theme }) => theme.colors.textSecondary};
+    font-size: 0.8rem;
+  }
+
+  dd {
+    margin: 0;
+    color: ${({ theme }) => theme.colors.text};
   }
 `;
 
-const FeaturedBadge = styled.div`
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: ${({ theme }) => theme.colors.primary};
-  color: white;
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  z-index: 2;
-`;
-
-const PriorityIndicator = styled.div<{ $priority: 1 | 2 | 3 }>`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: ${({ theme, $priority }) => {
-    switch ($priority) {
-      case 1:
-        return theme.colors.accent;
-      case 2:
-        return theme.colors.success;
-      case 3:
-      default:
-        return theme.colors.warning;
-    }
-  }};
-`;
-
-const CategoryBadge = styled.div`
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: ${({ theme }) => `${theme.colors.primary}20`};
-  color: ${({ theme }) => theme.colors.primary};
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  z-index: 2;
-`;
-
-const FeaturedReason = styled.p`
+const TechLine = styled.p`
+  color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.85rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-style: italic;
-  margin-top: 0.5rem;
-  opacity: 0.9;
 `;
 
-const Content = styled.div<{ $hasBadges?: boolean }>`
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  width: 100%;
-  position: relative;
-  padding-top: ${({ $hasBadges }) => $hasBadges ? '3rem' : '1.5rem'};
-`;
-
-const TopContent = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-`;
-
-const Title = styled.h3`
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.colors.text};
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-`;
-
-const Description = styled.p`
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  margin-bottom: 1rem;
-  line-height: 1.6;
-  flex: 1;
-`;
-
-const BottomContent = styled.div`
-  margin-top: auto;
-`;
-
-const TechStack = styled.div`
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-`;
-
-const Tag = styled.span<{ $variant?: 'archived' | 'visibility' }>`
-  padding: 0.25rem 0.5rem;
-  background: ${({ theme, $variant }) => {
-    switch ($variant) {
-      case 'archived':
-        return `${theme.colors.error}20`;
-      case 'visibility':
-        return `${theme.colors.success}20`;
-      default:
-        return `${theme.colors.primary}20`;
-    }
-  }};
-  color: ${({ theme, $variant }) => {
-    switch ($variant) {
-      case 'archived':
-        return theme.colors.error;
-      case 'visibility':
-        return theme.colors.success;
-      default:
-        return theme.colors.primary;
-    }
-  }};
-  border-radius: 12px;
-  font-size: 0.8rem;
-`;
-
-const Stats = styled.div`
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
+const Archived = styled.span`
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid ${({ theme }) => theme.colors.error};
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.error};
+  vertical-align: middle;
 `;
 
 const Links = styled.div`
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
 `;
 
 const Link = styled.a`
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: ${({ theme }) => theme.colors.primary};
-  text-decoration: none;
+  gap: 0.4rem;
+  font-weight: 700;
   font-size: 0.9rem;
-  transition: color ${({ theme }) => theme.transitions.default};
-  font-weight: 500;
+  color: ${({ theme }) => theme.colors.link};
 
   &:hover {
-    color: ${({ theme }) => theme.colors.accent};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 2px;
-    border-radius: 4px;
+    color: ${({ theme }) => theme.colors.text};
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 `;
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+const repoSlug = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? '';
+
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, variant = 'compact' }) => {
   const { t } = useTranslation();
-  const hasBadges = Boolean(project.featured || project.category);
+  const featured = variant === 'featured';
   const description = project.description.trim() || project.featuredReason || t('projects.descriptionFallback');
+  const slug = repoSlug(project.githubUrl);
   const hasStats = (project.stars ?? 0) > 0 || (project.forks ?? 0) > 0;
+  const technologies = project.technologies.join(', ');
+
+  const links = (
+    <Links>
+      <Link
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${t('projects.viewGithub')}: ${project.title}`}
+      >
+        <SiGithub aria-hidden="true" />
+        {t('projects.viewGithub')}
+      </Link>
+      {project.liveUrl && (
+        <Link
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t('projects.visitLive')}: ${project.title}`}
+        >
+          <HiExternalLink aria-hidden="true" />
+          {t('projects.visitLive')}
+        </Link>
+      )}
+    </Links>
+  );
 
   return (
-    <Card
-      $featured={project.featured}
-    >
-      {project.featured && (
-        <>
-          <FeaturedBadge>
-            <PriorityIndicator $priority={(project.priority ?? 3) as 1 | 2 | 3} />
-            {t('projects.featured')}
-          </FeaturedBadge>
-          {project.category && (
-            <CategoryBadge>
-              {t(`projects.categories.${project.category}`)}
-            </CategoryBadge>
-          )}
-        </>
-      )}
-      <Content $hasBadges={hasBadges}>
-        <TopContent>
-          <Title>{project.title}</Title>
-          <Description>{description}</Description>
-          {project.featured && project.description.trim() && project.featuredReason && (
-            <FeaturedReason>{project.featuredReason}</FeaturedReason>
-          )}
-        </TopContent>
-        <BottomContent>
-          <TechStack>
-            {project.archived && (
-              <Tag $variant="archived">
-                {t('projects.tags.archived')}
-              </Tag>
-            )}
-            <Tag $variant="visibility">
-              {t(`projects.tags.visibility.${project.visibility}`)}
-            </Tag>
-            {project.technologies.map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
-            ))}
-          </TechStack>
+    <Card $featured={featured}>
+      <Main>
+        <Title $featured={featured}>
+          {project.title}
+          {project.archived && <Archived>{t('projects.tags.archived')}</Archived>}
+        </Title>
+        {slug && slug.toLowerCase() !== project.title.toLowerCase() && <RepoName>{slug}</RepoName>}
+        <Description $featured={featured}>{description}</Description>
+        {featured && project.description.trim() && project.featuredReason && (
+          <Reason>{project.featuredReason}</Reason>
+        )}
+      </Main>
 
-          {hasStats && (
-            <Stats>
-              <span aria-label={`${project.stars ?? 0} stars`}>★ {project.stars ?? 0}</span>
-              <span aria-label={`${project.forks ?? 0} forks`}>⎇ {project.forks ?? 0}</span>
-            </Stats>
-          )}
-
-          <Links>
-            <Link 
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t('projects.viewGithub')} for ${project.title} (opens in new tab)`}
-            >
-              <SiGithub aria-hidden="true" />
-              {t('projects.viewGithub')}
-            </Link>
-            {project.liveUrl && (
-              <Link
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t('projects.visitLive')} for ${project.title} (opens in new tab)`}
-              >
-                <HiExternalLink aria-hidden="true" />
-                {t('projects.visitLive')}
-              </Link>
+      <Side $featured={featured}>
+        {featured ? (
+          <Meta>
+            {project.category && (
+              <div>
+                <dt>{t('projects.categoryLabel')}</dt>
+                <dd>{t(`projects.categories.${project.category}`)}</dd>
+              </div>
             )}
-          </Links>
-        </BottomContent>
-      </Content>
+            {technologies && (
+              <div>
+                <dt>{t('projects.technologiesLabel')}</dt>
+                <dd>{technologies}</dd>
+              </div>
+            )}
+            {hasStats && (
+              <div>
+                <dt>GitHub</dt>
+                <dd>★ {project.stars ?? 0} · ⎇ {project.forks ?? 0}</dd>
+              </div>
+            )}
+          </Meta>
+        ) : (
+          technologies && <TechLine>{technologies}</TechLine>
+        )}
+        {links}
+      </Side>
     </Card>
   );
 };

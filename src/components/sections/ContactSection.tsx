@@ -1,189 +1,139 @@
 import React, { useMemo } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import { useTheme } from '@/context/hooks/useTheme';
-import { isDarkTheme } from '@/utils/themeUtils';
 import { useTranslation } from 'react-i18next';
 import { SiGithub, SiDiscord, SiLinkedin } from 'react-icons/si';
-import { MdEmail, MdLocationOn, MdSchedule } from 'react-icons/md';
 import { Section } from '@/components/layout/Section';
-import { SectionTitle } from '@/components/ui/SectionTitle';
-import { useAnimation } from '@/context/hooks/useAnimation';
 import { socialConfig } from '@/config/social';
 import { useToast } from '@/context/hooks/useToast';
 
-const ContactContainer = styled(motion.div)`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2rem;
-`;
+/**
+ * Closing section: the e-mail address is the main call to action and is set
+ * large; the other channels are ruled rows, practical notes go underneath.
+ */
 
-const Description = styled(motion.p)<{ $isDark: boolean }>`
-  text-align: center;
-  font-size: 1.2rem;
-  line-height: 1.8;
+const Description = styled.p`
+  max-width: 52ch;
+  font-size: 1.1rem;
   color: ${({ theme }) => theme.colors.textSecondary};
-  max-width: 800px;
-  margin: 0 auto;
-  opacity: ${({ $isDark }) => $isDark ? 0.9 : 1};
 `;
 
-const ContactGrid = styled(motion.div)`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 700px;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const ContactCard = styled(motion.a)<{ $isDark: boolean }>`
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 2rem;
-  border-radius: 16px;
-  background: ${({ theme, $isDark }) => $isDark 
-    ? `${theme.colors.surface}80`
-    : `${theme.colors.background}80`
-  };
-  border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
-  text-decoration: none;
-  width: 100%;
-  font: inherit;
-  text-align: left;
+const EmailLink = styled.a`
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   color: ${({ theme }) => theme.colors.text};
-  cursor: pointer;
-  transition: all ${({ theme }) => theme.transitions.default};
-  backdrop-filter: blur(5px);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: ${({ theme }) => theme.colors.accent};
+  overflow-wrap: anywhere;
 
   &:hover {
-    transform: translateY(-5px);
-    background: ${({ theme, $isDark }) => $isDark
-      ? theme.colors.surface
-      : theme.colors.background
-    };
-    border-color: ${({ theme }) => theme.colors.primary};
-    box-shadow: ${({ theme }) => theme.shadows.medium};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 4px;
-    border-radius: 16px;
+    color: ${({ theme }) => theme.colors.link};
+    text-decoration-color: currentColor;
   }
 `;
 
-const IconWrapper = styled.div`
-  font-size: 2rem;
-  color: ${({ theme }) => theme.colors.primary};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: ${({ theme }) => `${theme.colors.primary}10`};
+const Channels = styled.ul`
+  list-style: none;
+  margin-top: 2.75rem;
+  max-width: 44rem;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
-const ContactInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+const Channel = styled.li`
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
-const ContactTitle = styled.h3`
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary};
-  margin: 0;
-`;
-
-const ContactValue = styled.p`
-  font-size: 1rem;
-  margin: 0;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`;
-
-const ContactHint = styled.span`
-  color: ${({ theme }) => theme.colors.primary};
-  font-size: 0.8rem;
-`;
-
-const AdditionalInfo = styled(motion.div)`
+const ChannelLink = styled.a`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1.5rem 8rem minmax(0, 1fr) auto;
   gap: 1rem;
-  width: 100%;
-  max-width: 700px;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const InfoItem = styled.div<{ $isDark: boolean }>`
-  display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  background: ${({ theme, $isDark }) => $isDark 
-    ? `${theme.colors.surface}40`
-    : `${theme.colors.background}40`
-  };
-  border: 1px solid ${({ theme }) => `${theme.colors.primary}10`};
+  width: 100%;
+  padding: 0.9rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  color: ${({ theme }) => theme.colors.text};
+
+  & > span:first-child {
+    display: flex;
+  }
 
   svg {
-    font-size: 1.5rem;
-    color: ${({ theme }) => theme.colors.primary};
-    flex-shrink: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: ${({ theme }) => theme.colors.textSecondary};
+  }
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.text};
+  }
+
+  &:hover span:last-child {
+    color: ${({ theme }) => theme.colors.text};
+    text-decoration: underline;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    row-gap: 0.15rem;
+
+    & > span:nth-child(3),
+    & > span:nth-child(4) {
+      grid-column: 2;
+    }
   }
 `;
 
-const InfoText = styled.p`
-  margin: 0;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 0.95rem;
-  white-space: pre-line;
-  flex-grow: 1;
-  align-self: center;
+const ChannelName = styled.span`
+  font-weight: 700;
 `;
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+const ChannelValue = styled.span`
+  color: ${({ theme }) => theme.colors.textSecondary};
+  overflow-wrap: anywhere;
+`;
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut',
-    },
-  },
-};
+const ChannelAction = styled.span`
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.link};
+`;
+
+const Notes = styled.ul`
+  list-style: none;
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 2.5rem;
+  max-width: 44rem;
+  font-size: 0.93rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+    white-space: pre-line;
+  }
+
+  li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
 
 export const ContactSection: React.FC = () => {
   const { t } = useTranslation();
-  const { themeMode } = useTheme();
-  const isDark = useMemo(() => isDarkTheme(themeMode), [themeMode]);
-  const { reducedMotion } = useAnimation();
   const { showToast } = useToast();
 
   const copyDiscordUsername = async () => {
@@ -221,76 +171,42 @@ export const ContactSection: React.FC = () => {
       copiesDiscord: true,
       hint: t('contact.copyDiscordHint'),
     },
-    {
-      title: t('contact.email'),
-      value: socialConfig.email.address,
-      icon: <MdEmail />,
-      link: socialConfig.email.url,
-      external: false,
-    },
   ], [t]);
 
   return (
-    <Section id="contact">
-      <SectionTitle>{t('sections.contact')}</SectionTitle>
-      <ContactContainer
-        variants={!reducedMotion ? containerVariants : undefined}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <Description 
-          variants={!reducedMotion ? itemVariants : undefined}
-          $isDark={isDark}
-        >
-          {t('contact.social.description')}
-        </Description>
-          
-        <ContactGrid>
-          {contacts.map((contact, index) => (
-            <ContactCard 
-              key={contact.title}
-              as={contact.copiesDiscord ? 'button' : undefined}
+    <Section id="contact" title={t('sections.contact')}>
+      <Description>{t('contact.social.description')}</Description>
+      <EmailLink href={socialConfig.email.url} aria-label={`${t('contact.email')}: ${socialConfig.email.address}`}>
+        {socialConfig.email.address}
+      </EmailLink>
+
+      <Channels>
+        {contacts.map((contact) => (
+          <Channel key={contact.title}>
+            <ChannelLink
+              as={contact.copiesDiscord ? 'button' : 'a'}
               type={contact.copiesDiscord ? 'button' : undefined}
               href={contact.link}
               target={contact.newTab ? '_blank' : undefined}
               rel={contact.newTab ? 'noopener noreferrer' : undefined}
               onClick={contact.copiesDiscord ? copyDiscordUsername : undefined}
               aria-label={contact.copiesDiscord ? t('contact.copyDiscord') : undefined}
-              $isDark={isDark}
-              variants={!reducedMotion ? itemVariants : undefined}
-              custom={index}
             >
-              <IconWrapper>{contact.icon}</IconWrapper>
-              <ContactInfo>
-                <ContactTitle>{contact.title}</ContactTitle>
-                <ContactValue>{contact.value}</ContactValue>
-                {contact.hint && <ContactHint>{contact.hint}</ContactHint>}
-              </ContactInfo>
-            </ContactCard>
-          ))}
-        </ContactGrid>
+              <span aria-hidden="true">{contact.icon}</span>
+              <ChannelName>{contact.title}</ChannelName>
+              <ChannelValue>{contact.value}</ChannelValue>
+              <ChannelAction>{contact.hint ?? '↗'}</ChannelAction>
+            </ChannelLink>
+          </Channel>
+        ))}
+      </Channels>
 
-        <AdditionalInfo variants={!reducedMotion ? itemVariants : undefined}>
-          <InfoItem $isDark={isDark}>
-            <MdLocationOn />
-            <InfoText>{t('contact.info.location')}</InfoText>
-          </InfoItem>
-          <InfoItem $isDark={isDark}>
-            <MdSchedule />
-            <InfoText>{t('contact.info.preferred_hours')}</InfoText>
-          </InfoItem>
-          <InfoItem $isDark={isDark}>
-            <MdSchedule />
-            <InfoText>{t('contact.info.response_time')}</InfoText>
-          </InfoItem>
-          <InfoItem $isDark={isDark}>
-            <MdSchedule />
-            <InfoText>{t('contact.info.student_note')}</InfoText>
-          </InfoItem>
-        </AdditionalInfo>
-
-      </ContactContainer>
+      <Notes>
+        <li>{t('contact.info.location')}</li>
+        <li>{t('contact.info.preferred_hours')}</li>
+        <li>{t('contact.info.response_time')}</li>
+        <li>{t('contact.info.student_note')}</li>
+      </Notes>
     </Section>
   );
 };

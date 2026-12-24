@@ -296,7 +296,9 @@
     "loadError": "Nie udało się wczytać projektów.",
     "retry": "Spróbuj ponownie",
     "noResults": "Żaden projekt nie pasuje do wybranych filtrów.",
-    "clearFilters": "Wyczyść filtry"
+    "clearFilters": "Wyczyść filtry",
+    "categoryLabel": "Kategoria",
+    "technologiesLabel": "Technologie"
   },
   "settings": {
     "title": "Ustawienia",

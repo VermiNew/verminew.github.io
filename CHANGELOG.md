@@ -22,6 +22,12 @@ Zmiany poniżej przygotowują kod źródłowy do wydania `1.0.0`. Wydanie nie je
 
 ### Changed
 
+- Nowy wygląd strony w stylu zeszytu w kratkę: tło w kratkę, czerwona linia marginesu, nagłówki sekcji na marginesie, układ wyrównany do lewej, płaskie arkusze zamiast kart z cieniem.
+- Czcionki Poppins, Space Grotesk i Fira Code z Google Fonts zastąpione hostowanymi lokalnie Atkinson Hyperlegible Next i Mono.
+- Nowe kolory motywów Jasny i Ciemny; pozostałe motywy działają bez zmian.
+- Hero bez animowanego tła i dużego logo; O mnie jako wiersze faktów i osobny arkusz z dostępnością; projekty jako arkusze wyróżnionych i lista pozostałych; umiejętności jako tabela z poziomem w kratkach; kontakt z dużym adresem e-mail.
+- Zleć projekt pokazuje kroki formularza i jeden przycisk zamiast rozmytej atrapy formularza.
+- Usunięte animacje wejścia sekcji, efekt pisania nagłówków i podskakujące przyciski.
 - TypeScript korzysta z prawidłowych project references i nie emituje plików pomocniczych obok źródeł.
 - Formularz zlecenia został podzielony na mniejsze moduły i komponenty kroków.
 - Dane formularza korzystają ze stabilnych identyfikatorów niezależnych od języka.

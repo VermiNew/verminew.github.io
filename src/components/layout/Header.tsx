@@ -1,114 +1,77 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
+import { CONTAINER_MAX } from '@/components/layout/containerSize';
 import FocusTrap from 'focus-trap-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { useTheme } from '@/context/hooks/useTheme';
 import { useTranslation } from 'react-i18next';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { isDarkTheme } from '@/utils/themeUtils';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
-const HeaderContainer = styled(motion.header)<{ $isScrolled: boolean }>`
+const HeaderContainer = styled.header<{ $isScrolled: boolean }>`
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 70px;
-  padding: 0 max(2rem, calc((100% - 1200px) / 2));
+  height: 64px;
+  padding: 0 max(1.5rem, calc((100% - ${CONTAINER_MAX}px) / 2 + 1.5rem));
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: ${({ theme }) => theme.zIndices.header};
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    opacity: ${({ $isScrolled }) => ($isScrolled ? 1 : 0)};
-    background: ${({ theme }) => `${theme.colors.background}f0`};
-    backdrop-filter: blur(10px);
-    z-index: -1;
+  background: ${({ theme, $isScrolled }) => $isScrolled ? `${theme.colors.background}f2` : 'transparent'};
+  border-bottom: 1px solid ${({ theme, $isScrolled }) => $isScrolled ? theme.colors.border : 'transparent'};
+  transition: background-color ${({ theme }) => theme.transitions.default},
+    border-color ${({ theme }) => theme.transitions.default};
+
+  @supports (backdrop-filter: blur(8px)) {
+    backdrop-filter: ${({ $isScrolled }) => $isScrolled ? 'blur(8px)' : 'none'};
   }
 
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: ${({ theme }) => theme.colors.border};
-    opacity: 0.5;
-    transform: scaleX(${({ $isScrolled }) => ($isScrolled ? 1 : 0)});
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    padding: 0 1rem;
-    height: 60px;
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    padding: 0 1.25rem 0 2rem;
   }
 `;
 
-const LogoContainer = styled(motion.a)`
+const LogoContainer = styled.a`
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
   color: ${({ theme }) => theme.colors.text};
   text-decoration: none;
-  cursor: pointer;
+  border-radius: 4px;
 
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 4px;
-    border-radius: 4px;
+  &:hover {
+    color: ${({ theme }) => theme.colors.text};
   }
 `;
 
 const Logo = styled.img`
-  height: 40px;
+  height: 28px;
   width: auto;
   filter: ${({ theme }) => theme.logoFilter};
-  transition: all ${({ theme }) => theme['transitions']['default']};
-
-  @media (max-width: ${({ theme }) => theme['breakpoints']['mobile']}) {
-    height: 32px;
-  }
-
-  &:hover {
-    transform: scale(1.05);
-  }
 `;
 
-const LogoText = styled(motion.span)`
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme['colors']['text']};
-  letter-spacing: 0.5px;
-  transition: color ${({ theme }) => theme['transitions']['default']};
-  
-  @media (max-width: ${({ theme }) => theme['breakpoints']['mobile']}) {
-    display: none;
-  }
+const LogoText = styled.span`
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
 `;
 
 const HeaderControls = styled.div`
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.25rem;
 
-  @media (max-width: ${({ theme }) => theme['breakpoints']['mobile']}) {
-    gap: 1rem;
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    gap: 0.5rem;
   }
 `;
 
 const NavLinks = styled.nav`
   display: flex;
-  gap: 1.5rem;
+  gap: 0.25rem;
   align-items: center;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
@@ -117,65 +80,39 @@ const NavLinks = styled.nav`
 `;
 
 const NavLink = styled.a<{ $isActive?: boolean }>`
-  color: ${({ theme, $isActive }) => $isActive ? theme.colors.primary : theme.colors.text};
-  text-decoration: none;
-  font-weight: ${({ $isActive }) => $isActive ? '600' : '500'};
-  transition: all ${({ theme }) => theme.transitions.default};
   position: relative;
-  padding: 0.5rem;
   display: inline-block;
-
-  &::before {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 50%;
-    width: 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, ${({ theme }) => theme.colors.primary}, transparent);
-    border-radius: 2px;
-    transform: translateX(-50%);
-    transform-origin: center;
-    transition: width ${({ theme }) => theme.transitions.default};
-  }
+  padding: 0.45rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.93rem;
+  font-weight: ${({ $isActive }) => $isActive ? 700 : 500};
+  color: ${({ theme, $isActive }) => $isActive ? theme.colors.text : theme.colors.textSecondary};
+  text-decoration: none;
 
   &::after {
     content: '';
     position: absolute;
-    bottom: -4px;
-    left: 50%;
-    width: ${({ $isActive }) => $isActive ? '100%' : '0'};
-    height: 3px;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.15rem;
+    height: 2px;
     background: ${({ theme }) => theme.colors.primary};
-    border-radius: 2px;
-    transform: translateX(-50%);
-    transition: width ${({ theme }) => theme.transitions.default};
-    box-shadow: 0 0 8px ${({ theme }) => `${theme.colors.primary}40`};
+    transform: scaleX(${({ $isActive }) => $isActive ? 1 : 0});
+    transform-origin: left;
+    transition: transform ${({ theme }) => theme.transitions.default};
   }
 
   &:hover {
-    color: ${({ theme }) => theme.colors.primary};
-    &::before {
-      width: ${({ $isActive }) => $isActive ? '0' : '40%'};
-    }
-    &::after {
-      width: ${({ $isActive }) => $isActive ? '100%' : '100%'};
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 4px;
-    border-radius: 4px;
+    color: ${({ theme }) => theme.colors.text};
   }
 `;
 
-const IconWrapper = styled.div`
+const IconWrapper = styled.span`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 
   svg {
     width: 100%;
@@ -185,59 +122,41 @@ const IconWrapper = styled.div`
 
 const MobileMenuButton = styled.button`
   display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
   background: none;
-  border: none;
-  color: ${({ theme }) => theme['colors']['text']};
-  cursor: pointer;
-  padding: 0.5rem;
-  transition: all ${({ theme }) => theme['transitions']['default']};
-  border-radius: 8px;
-  
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 6px;
+  color: ${({ theme }) => theme.colors.text};
+
   &:hover {
-    color: ${({ theme }) => theme['colors']['primary']};
-    background: ${({ theme }) => `${theme['colors']['primary']}10`};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 2px;
-  }
-
-  &:active {
-    background: ${({ theme }) => `${theme['colors']['primary']}20`};
+    border-color: ${({ theme }) => theme.colors.text};
   }
 
   @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
     display: flex;
-    align-items: center;
-    justify-content: center;
   }
 `;
 
 const MobileMenuCloseButton = styled.button`
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 12px;
+  right: 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 50%;
+  border-radius: 6px;
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
-  cursor: pointer;
 
   &:hover {
-    border-color: ${({ theme }) => theme.colors.primary};
-    color: ${({ theme }) => theme.colors.primary};
-  }
-
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.colors.focusRing};
-    outline-offset: 3px;
+    border-color: ${({ theme }) => theme.colors.text};
   }
 `;
 
@@ -245,87 +164,38 @@ const MobileMenu = styled(motion.nav)`
   display: none;
   position: fixed;
   inset: 0;
-  background: ${({ theme }) => theme.colors.mobileMenuBackground};
-  backdrop-filter: blur(20px);
-  padding: 5rem 1.5rem 1.5rem;
-  z-index: ${({ theme }) => theme.zIndices.header - 1};
+  background: ${({ theme }) => theme.colors.background};
+  padding: 5rem 1.25rem 2rem 2rem;
+  z-index: ${({ theme }) => theme.zIndices.header + 1};
   overflow-y: auto;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
   }
 `;
 
-const MobileNavLink = styled(motion.a)<{ $isDark: boolean; $isActive?: boolean }>`
-  padding: 1rem;
-  font-size: 1.1rem;
-  text-align: center;
-  border-radius: 12px;
-  background: ${({ theme, $isDark, $isActive }) => {
-    const baseColor = $isActive ? theme.colors.primary : ($isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)');
-    return $isActive ? `${baseColor}20` : baseColor;
-  }};
-  color: ${({ theme, $isActive }) => $isActive ? theme.colors.primary : theme.colors.text};
+const MobileNavLink = styled.a<{ $isActive?: boolean }>`
+  padding: 0.85rem 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  color: ${({ theme, $isActive }) => $isActive ? theme.colors.link : theme.colors.text};
   text-decoration: none;
-  transition: all ${({ theme }) => theme.transitions.default};
-  border: 1px solid ${({ theme, $isActive }) => $isActive ? theme.colors.primary : `${theme.colors.primary}20`};
-  font-weight: ${({ $isActive }) => $isActive ? '600' : 'normal'};
-  
+
   &:hover {
-    background: ${({ theme, $isDark, $isActive }) => {
-      const baseColor = $isActive ? theme.colors.primary : ($isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)');
-      return $isActive ? `${baseColor}30` : baseColor;
-    }};
-    color: ${({ theme }) => theme.colors.primary};
-    transform: translateX(5px);
-    border-color: ${({ theme }) => theme.colors.primary};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 2px;
-  }
-
-  &:active {
-    background: ${({ theme, $isDark, $isActive }) => {
-      const baseColor = $isActive ? theme.colors.primary : ($isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.15)');
-      return $isActive ? `${baseColor}40` : baseColor;
-    }};
+    color: ${({ theme }) => theme.colors.link};
   }
 `;
 
 const menuVariants = {
-  hidden: { 
-    opacity: 0,
-    y: -20,
-    transition: {
-      duration: 0.2,
-      ease: 'easeIn'
-    }
-  },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: {
-      duration: 0.3,
-      ease: 'easeOut'
-    }
-  },
-  exit: {
-    opacity: 0,
-    y: -20,
-    transition: {
-      duration: 0.2,
-      ease: 'easeIn'
-    }
-  }
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.15 } },
+  exit: { opacity: 0, transition: { duration: 0.12 } },
 };
 
 export const Header: React.FC = () => {
-  const { themeMode, theme } = useTheme();
-  const isDark = useMemo(() => isDarkTheme(themeMode), [themeMode]);
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -368,33 +238,9 @@ export const Header: React.FC = () => {
   return (
     <>
       <HeaderContainer $isScrolled={isScrolled}>
-        <LogoContainer
-          href="#home"
-          aria-label={t('navigation.homeLabel')}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <LogoContainer href="#home" aria-label={t('navigation.homeLabel')}>
           <Logo src="/assets/images/Logo.webp" alt="" />
-          <LogoText
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: 0.3,
-              ease: [0.6, -0.05, 0.01, 0.99]
-            }}
-            whileHover={{
-              scale: 1.05,
-              color: theme.colors.primary,
-              transition: {
-                duration: 0.2,
-                ease: "easeInOut"
-              }
-            }}
-          >
-            VermiNew
-          </LogoText>
+          <LogoText>VermiNew</LogoText>
         </LogoContainer>
 
         <HeaderControls>
@@ -450,17 +296,13 @@ export const Header: React.FC = () => {
               >
                 <FiX aria-hidden="true" size={24} />
               </MobileMenuCloseButton>
-              {navItems.map((item, index) => (
+              {navItems.map((item) => (
                 <MobileNavLink
-                  $isDark={isDark}
                   $isActive={activeSection === item.href.substring(1)}
                   key={item.href}
                   href={item.href}
                   aria-current={activeSection === item.href.substring(1) ? 'location' : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
                 >
                   {item.label}
                 </MobileNavLink>

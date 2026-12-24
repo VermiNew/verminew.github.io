@@ -13,18 +13,18 @@ import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 const SettingsButton = styled(motion.button)<{ $visible: boolean }>`
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.onPrimary};
-  border: none;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.text};
+  border: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   cursor: pointer;
   z-index: ${({ theme }) => theme.zIndices.modal - 1};
   box-shadow: ${({ theme }) => theme.shadows.medium};
@@ -33,6 +33,7 @@ const SettingsButton = styled(motion.button)<{ $visible: boolean }>`
 
   &:hover {
     opacity: 1;
+    border-color: ${({ theme }) => theme.colors.text};
   }
 
   &:focus-visible {
@@ -49,7 +50,6 @@ const Overlay = styled(motion.div)`
   right: 0;
   bottom: 0;
   background: ${({ theme }) => theme.colors.overlay};
-  backdrop-filter: blur(5px);
   z-index: ${({ theme }) => theme.zIndices.modal - 1};
 `;
 
@@ -61,7 +61,7 @@ const Panel = styled(motion.div)<{ $isDark: boolean }>`
   background: ${({ theme, $isDark }) => 
     $isDark ? theme.colors.surface : theme.colors.background
   };
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.5rem;
   box-shadow: ${({ theme }) => theme.shadows.large};
   z-index: ${({ theme }) => theme.zIndices.modal};
@@ -85,8 +85,7 @@ const PanelHeader = styled.div`
 `;
 
 const PanelTitle = styled.h3`
-  color: ${({ theme }) => theme.colors.primary};
-  font-family: 'Space Grotesk', sans-serif;
+  color: ${({ theme }) => theme.colors.text};
   font-size: 1.2rem;
   margin: 0;
 `;
@@ -226,10 +225,18 @@ const PreferenceSelect = styled.select`
   min-width: 8.5rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 8px;
+  border-radius: 4px;
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
   font: inherit;
+  appearance: none;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, ${({ theme }) => theme.colors.text} 50%),
+    linear-gradient(135deg, ${({ theme }) => theme.colors.text} 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.focusRing};

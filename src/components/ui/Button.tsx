@@ -1,5 +1,5 @@
+import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import styled from 'styled-components';
 
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -15,24 +15,30 @@ const StyledButton = styled.button<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  font-weight: 500;
+  gap: 0.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
-  transition: all ${({ theme }) => theme.transitions.default};
+  border: 1.5px solid transparent;
+  transition:
+    background-color ${({ theme }) => theme.transitions.fast},
+    border-color ${({ theme }) => theme.transitions.fast},
+    color ${({ theme }) => theme.transitions.fast};
 
   padding: ${({ $size }) => {
     switch ($size) {
-      case 'small': return '0.5rem 1rem';
-      case 'large': return '1rem 2rem';
-      default: return '0.75rem 1.5rem';
+      case 'small': return '0.45rem 0.9rem';
+      case 'large': return '0.95rem 1.6rem';
+      default: return '0.75rem 1.25rem';
     }
   }};
 
   font-size: ${({ $size }) => {
     switch ($size) {
       case 'small': return '0.875rem';
-      case 'large': return '1.125rem';
-      default: return '1rem';
+      case 'large': return '1.05rem';
+      default: return '0.97rem';
     }
   }};
 
@@ -40,84 +46,70 @@ const StyledButton = styled.button<{
     switch ($variant) {
       case 'secondary':
         return `
-          background: ${theme.colors.secondary};
-          color: ${theme.colors.onSecondary};
-          border: none;
+          background: ${theme.colors.surface};
+          color: ${theme.colors.text};
+          border-color: ${theme.colors.border};
           &:hover {
-            background: ${theme.colors.accent};
-            color: ${theme.colors.onAccent};
-            transform: translateY(-2px);
+            border-color: ${theme.colors.text};
           }
         `;
       case 'outline':
         return `
-          background: transparent;
-          color: ${theme.colors.link};
-          border: 2px solid ${theme.colors.primary};
+          background: ${theme.colors.surface};
+          color: ${theme.colors.text};
+          border-color: ${theme.colors.text};
           &:hover {
-            background: ${theme.colors.primary};
-            color: ${theme.colors.onPrimary};
-            transform: translateY(-2px);
+            background: ${theme.colors.text};
+            color: ${theme.colors.background};
           }
         `;
       default:
         return `
           background: ${theme.colors.primary};
           color: ${theme.colors.onPrimary};
-          border: none;
           &:hover {
-            background: ${theme.colors.accent};
-            color: ${theme.colors.onAccent};
-            transform: translateY(-2px);
+            background: ${theme.colors.text};
+            color: ${theme.colors.background};
           }
         `;
     }
   }}
 
   &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.colors.focusRing};
-    outline-offset: 2px;
+    outline: 2px solid ${({ theme }) => theme.colors.focusRing};
+    outline-offset: 3px;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
   }
 
   &:disabled {
-    opacity: 0.55;
     cursor: not-allowed;
-    background: ${({ theme }) => `${theme.colors.textSecondary}30`};
+    background: ${({ theme }) => theme.colors.background};
     color: ${({ theme }) => theme.colors.textSecondary};
-    border-color: ${({ theme }) => `${theme.colors.textSecondary}30`};
-    transform: none;
-
-    &:hover {
-      background: ${({ theme }) => `${theme.colors.textSecondary}30`};
-      color: ${({ theme }) => theme.colors.textSecondary};
-      transform: none;
-    }
-  }
-
-  &:active {
-    transform: translateY(0);
+    border-color: ${({ theme }) => theme.colors.border};
   }
 `;
 
-const MotionButton = motion.create(StyledButton);
-
-export const Button = ({
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   variant = 'primary',
   size = 'medium',
   children,
   disabled = false,
   type = 'button',
   ...props
-}: ButtonProps) => (
-  <MotionButton
+}, ref) => (
+  <StyledButton
+    ref={ref}
     $variant={variant}
     $size={size}
     type={type}
     disabled={disabled}
-    whileHover={disabled ? undefined : { scale: 1.05 }}
-    whileTap={disabled ? undefined : { scale: 0.95 }}
-    {...(props as Record<string, unknown>)}
+    {...props}
   >
     {children}
-  </MotionButton>
-);
+  </StyledButton>
+));
+
+Button.displayName = 'Button';

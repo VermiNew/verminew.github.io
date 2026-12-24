@@ -1,244 +1,155 @@
 import React from 'react';
 import styled from 'styled-components';
-import { motion, Variants } from 'framer-motion';
-import { Section } from '@/components/layout/Section';
-import { Button } from '@/components/ui/Button';
-import { HeroBackground } from '@/components/sections/HeroBackground';
-import { useTheme } from '@/context/hooks/useTheme';
-import { isDarkTheme } from '@/utils/themeUtils';
 import { useTranslation } from 'react-i18next';
-import { useAnimation as useReducedMotion } from '@/context/hooks/useAnimation';
+import { Button } from '@/components/ui/Button';
+import { marginLine, MARGIN_COLUMN, MARGIN_GAP } from '@/components/layout/notebook';
+import { Container } from '@/components/layout/Container';
+import { useAnimation as useMotionPreferences } from '@/context/hooks/useAnimation';
 
-const HeroContainer = styled(motion.div)`
-  min-height: calc(100vh - 8rem);
-  min-height: calc(100svh - 8rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+/**
+ * Opening of the page. The name is the one loud element; everything else is
+ * kept quiet. Short facts ("highlights") live in the notebook margin column.
+ */
+
+const HeroSectionRoot = styled.section`
   position: relative;
-  padding: 2rem 0;
+  padding: 10rem 0 6rem;
+  ${marginLine}
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    min-height: calc(100vh - 6rem);
-    min-height: calc(100svh - 6rem);
+    padding: 7rem 0 4rem;
   }
 `;
 
-const Content = styled(motion.div)<{ $isDark: boolean }>`
-  z-index: 1;
-  backdrop-filter: blur(5px);
-  padding: 3rem;
-  border-radius: 20px;
-  background: ${({ theme, $isDark }) => $isDark 
-    ? `${theme.colors.surface}40`
-    : `${theme.colors.background}40`
-  };
-  max-width: 90%;
-  width: 760px;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: ${MARGIN_COLUMN} minmax(0, 1fr);
+  column-gap: ${MARGIN_GAP};
+  align-items: end;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    padding: 2rem 1.25rem;
-    max-width: 94%;
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const Eyebrow = styled(motion.p)`
-  color: ${({ theme }) => theme.colors.accent};
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 0.75rem;
-  text-transform: uppercase;
-`;
-
-const Title = styled(motion.h1)`
-  font-size: clamp(2.6rem, 7vw, 4.5rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: ${({ theme }) => theme.colors.primary};
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    font-size: 2.5rem;
-  }
-`;
-
-const Subtitle = styled(motion.p)`
-  font-size: 1.25rem;
-  line-height: 1.7;
+const Margin = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 0.6rem;
   color: ${({ theme }) => theme.colors.textSecondary};
-  margin-bottom: 2rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  white-space: pre-line;
+  font-size: 0.95rem;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    font-size: 1.05rem;
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    order: 2;
+    margin-top: 2.5rem;
+    padding-bottom: 0;
   }
 `;
 
-const Highlights = styled(motion.ul)`
+const Role = styled.p`
+  color: ${({ theme }) => theme.colors.text};
+  font-weight: 700;
+  line-height: 1.35;
+`;
+
+const Facts = styled.ul`
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+
+  li {
+    line-height: 1.4;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+  }
+`;
+
+const Main = styled.div`
+  min-width: 0;
+`;
+
+const Name = styled.h1`
+  font-size: clamp(3.9rem, 10.5vw, 8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+const Description = styled.p`
+  margin-top: 2rem;
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const Highlight = styled.li`
-  padding: 0.45rem 0.8rem;
-  border: 1px solid ${({ theme }) => `${theme.colors.primary}30`};
-  border-radius: 999px;
-  background: ${({ theme }) => `${theme.colors.surface}80`};
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 0.85rem;
-  font-weight: 600;
-`;
-
-const ButtonContainer = styled(motion.div)`
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 2rem;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    flex-direction: column;
-    align-items: center;
-  }
-`;
-
-const LogoContainer = styled(motion.div)`
-  width: 110px;
-  height: 110px;
-  margin: 0 auto 1.5rem;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2.25rem;
 `;
 
-const Logo = styled(motion.img)`
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: ${({ theme }) => theme.logoFilter};
-  transform-origin: center;
-`;
+const TextLink = styled.a`
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.text};
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: ${({ theme }) => theme.colors.accent};
 
-const logoVariants: Variants = {
-  hidden: { 
-    opacity: 0,
-    scale: 0.3,
-    y: 50
-  },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 15,
-      duration: 0.8,
-      delay: 0.2
-    }
+  &:hover {
+    color: ${({ theme }) => theme.colors.link};
+    text-decoration-color: currentColor;
   }
-};
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut',
-    },
-  },
-};
+`;
 
 export const HeroSection: React.FC = () => {
-  const { themeMode } = useTheme();
-  const isDark = isDarkTheme(themeMode);
   const { t } = useTranslation();
-  const { reducedMotion, smoothScroll } = useReducedMotion();
-  const scrollBehavior = reducedMotion || !smoothScroll ? 'auto' : 'smooth';
+  const { reducedMotion, smoothScroll } = useMotionPreferences();
+  const scrollBehavior: ScrollBehavior = reducedMotion || !smoothScroll ? 'auto' : 'smooth';
   const highlights = t('hero.highlights', { returnObjects: true }) as string[];
 
+  const scrollTo = (id: string) => (event?: React.MouseEvent) => {
+    event?.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior });
+  };
+
   return (
-    <Section fullWidth id="home">
-      <HeroBackground />
-      <HeroContainer
-        variants={!reducedMotion ? containerVariants : undefined}
-        initial="hidden"
-        animate="visible"
-      >
-        <Content $isDark={isDark}>
-          <LogoContainer>
-            <Logo 
-              src="/assets/images/Logo.webp" 
-              alt={t('brand.logo')}
-              variants={!reducedMotion ? logoVariants : undefined}
-              initial="hidden"
-              animate="visible"
-              whileHover={!reducedMotion ? { 
-                scale: 1.05,
-                rotate: [0, -5, 5, 0],
-                transition: { 
-                  scale: { duration: 0.2 },
-                  rotate: { duration: 0.5, ease: "easeInOut" }
-                }
-              } : undefined}
-            />
-          </LogoContainer>
-          
-          <Eyebrow variants={!reducedMotion ? itemVariants : undefined}>
-            {t('hero.eyebrow')}
-          </Eyebrow>
+    <HeroSectionRoot id="home" aria-labelledby="home-heading">
+      <Container>
+        <Grid>
+          <Margin>
+            <Role>{t('hero.eyebrow')}</Role>
+            <Facts aria-label={t('hero.eyebrow')}>
+              {highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </Facts>
+          </Margin>
 
-          <Title variants={!reducedMotion ? itemVariants : undefined}>
-            {t('hero.title')}
-          </Title>
-          
-          <Subtitle variants={!reducedMotion ? itemVariants : undefined}>
-            {t('hero.description')}
-          </Subtitle>
-
-          <Highlights variants={!reducedMotion ? itemVariants : undefined}>
-            {highlights.map((highlight) => (
-              <Highlight key={highlight}>{highlight}</Highlight>
-            ))}
-          </Highlights>
-          
-          <ButtonContainer variants={!reducedMotion ? itemVariants : undefined}>
-            <Button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: scrollBehavior })}
-            >
-              {t('hero.cta.projects')}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: scrollBehavior })}
-            >
-              {t('hero.cta.about')}
-            </Button>
-          </ButtonContainer>
-        </Content>
-      </HeroContainer>
-    </Section>
+          <Main>
+            <Name id="home-heading">{t('hero.title')}</Name>
+            <Description>{t('hero.description')}</Description>
+            <Actions>
+              <Button size="large" onClick={scrollTo('projects')}>
+                {t('hero.cta.projects')}
+              </Button>
+              <TextLink href="#about" onClick={scrollTo('about')}>
+                {t('hero.cta.about')}
+              </TextLink>
+            </Actions>
+          </Main>
+        </Grid>
+      </Container>
+    </HeroSectionRoot>
   );
 };

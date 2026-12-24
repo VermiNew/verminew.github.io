@@ -18,8 +18,7 @@ import {
   MdWarningAmber,
   MdDeleteOutline,
 } from 'react-icons/md';
-import { SectionContainer } from '@/components/layout/SectionContainer';
-import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { useAnimation } from '@/context/hooks/useAnimation';
 import { socialConfig } from '@/config/social';
@@ -84,133 +83,69 @@ const loadSavedForm = (): FormData => {
 };
 // ───────────────────────────────────────────────────────────────────────────────
 
-// ── Preview styled components ──────────────────────────────────────────────────
-const Wrapper = styled(motion.div)`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 1.5rem 2rem 0;
-
-  @media (max-width: 768px) {
-    padding: 1rem 1.5rem 0;
-  }
+// ── Entry styled components ────────────────────────────────────────────────────
+// The section shows what the form asks for (a real sequence of steps) and one
+// button that opens it, instead of a blurred fake form.
+const Description = styled.p`
+  max-width: 62ch;
+  font-size: 1.1rem;
+  line-height: 1.65;
 `;
 
-const Description = styled(motion.p)`
-  text-align: center;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  max-width: 640px;
-  margin: 0 auto;
-`;
-
-const PreviewCard = styled(motion.button) <{ $isDark: boolean }>`
-  appearance: none;
-  width: 100%;
-  padding: 1.75rem;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
-  border-radius: 20px;
-  background: ${({ theme, $isDark }) =>
-    $isDark ? `${theme.colors.surface}80` : `${theme.colors.background}80`};
-  border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
-  backdrop-filter: blur(5px);
-  box-shadow: ${({ theme }) => theme.shadows.medium};
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-
-  &:hover > div[data-overlay] {
-    opacity: 1;
-    backdrop-filter: blur(8px);
-    background: rgba(0, 0, 0, 0.12);
-  }
-
-  &:hover {
-    border-color: ${({ theme }) => `${theme.colors.primary}50`};
-    box-shadow: ${({ theme }) => theme.shadows.large};
-  }
-
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 4px;
-  }
-
-  transition: border-color 0.25s, box-shadow 0.25s;
-
-  @media (max-width: 768px) {
-    padding: 1.4rem;
-  }
-`;
-
-const PreviewOverlay = styled.div`
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.06);
-  backdrop-filter: blur(6px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  opacity: 0.75;
-  transition: opacity 0.25s, backdrop-filter 0.25s;
-  border-radius: 20px;
-`;
-
-const PreviewCta = styled.span`
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.primary};
-`;
-
-const PreviewHint = styled.span`
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`;
-
-// Skeleton field for the preview
-const PreviewField = styled.div`
-  margin-bottom: 0.85rem;
-`;
-
-const PreviewLabel = styled.div<{ $w?: string }>`
-  height: 0.75rem;
-  width: ${({ $w }) => $w ?? '35%'};
-  border-radius: 4px;
-  background: ${({ theme }) => `${theme.colors.primary}25`};
-  margin-bottom: 0.5rem;
-`;
-
-const PreviewInput = styled.div`
-  height: 2.35rem;
-  border-radius: 10px;
-  background: ${({ theme }) => `${theme.colors.textSecondary}10`};
-  border: 1.5px solid ${({ theme }) => `${theme.colors.primary}15`};
-`;
-
-const PreviewTextarea = styled(PreviewInput)`
-  height: 4.5rem;
-`;
-
-const PreviewRow = styled.div`
+const EntrySheet = styled.div`
+  margin-top: 2rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem 2.5rem;
+  padding: 1.75rem 2rem;
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 6px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.4rem 1.25rem;
+  }
 `;
+
+const StepsList = styled.ol`
+  list-style: none;
+  counter-reset: order-step;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+
+  li {
+    counter-increment: order-step;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+
+  li::before {
+    content: counter(order-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.link};
+    font-size: 0.8rem;
+    font-weight: 700;
+    transform: translateY(-0.05em);
+  }
+`;
+
 // ───────────────────────────────────────────────────────────────────────────────
 
 // ── Modal styled components ────────────────────────────────────────────────────
 const ModalBackdrop = styled(motion.div)`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
+  background: ${({ theme }) => theme.colors.overlay};
   z-index: 1000;
   display: flex;
   align-items: flex-start;
@@ -224,11 +159,11 @@ const ModalContainer = styled(motion.div) <{ $isDark: boolean }>`
   max-width: 740px;
   margin: auto;
   padding: 2.5rem;
-  border-radius: 20px;
+  border-radius: 8px;
   background: ${({ theme, $isDark }) =>
     $isDark ? theme.colors.surface : theme.colors.background};
   border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: ${({ theme }) => theme.shadows.large};
   position: relative;
   flex-shrink: 0;
 `;
@@ -286,8 +221,8 @@ const ClearButton = styled.button`
   transition: color 0.2s, background 0.2s;
 
   &:hover {
-    color: #ef4444;
-    background: #ef444415;
+    color: ${({ theme }) => theme.colors.error};
+    background: ${({ theme }) => `${theme.colors.error}15`};
   }
 `;
 // ───────────────────────────────────────────────────────────────────────────────
@@ -303,13 +238,12 @@ const Field = styled.div`
 const Label = styled.label<{ $required?: boolean }>`
   font-size: 0.9rem;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary};
-  letter-spacing: 0.3px;
+  color: ${({ theme }) => theme.colors.text};
 
-  ${({ $required }) => $required && `
+  ${({ $required, theme }) => $required && `
     &::after {
       content: ' *';
-      color: #ef4444;
+      color: ${theme.colors.error};
     }
   `}
 `;
@@ -323,7 +257,7 @@ const FieldHint = styled.span`
 const inputStyles = `
   width: 100%;
   padding: 0.85rem 1rem;
-  border-radius: 10px;
+  border-radius: 4px;
   font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -393,9 +327,9 @@ const FileInputWrapper = styled.div<{ $isDark: boolean; $hasError: boolean }>`
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 1rem;
-  border-radius: 10px;
+  border-radius: 4px;
   border: 1.5px ${({ $hasError, theme }) =>
-    $hasError ? '#ef4444' : `${theme.colors.primary}30`} dashed;
+    $hasError ? theme.colors.error : `${theme.colors.primary}30`} dashed;
   background: ${({ theme, $isDark }) =>
     $isDark ? `${theme.colors.background}cc` : `${theme.colors.surface}cc`};
   cursor: pointer;
@@ -413,16 +347,16 @@ const FileInputWrapper = styled.div<{ $isDark: boolean; $hasError: boolean }>`
 const FileCount = styled.span<{ $hasError: boolean }>`
   font-size: 0.9rem;
   color: ${({ $hasError, theme }) =>
-    $hasError ? '#ef4444' : theme.colors.textSecondary};
+    $hasError ? theme.colors.error : theme.colors.textSecondary};
 `;
 
 const DeadlineWarning = styled(motion.div)`
   margin-top: 0.5rem;
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  border: 1px solid #f59e0b;
-  background: #f59e0b14;
-  color: #f59e0b;
+  border: 1px solid ${({ theme }) => theme.colors.warning};
+  background: ${({ theme }) => `${theme.colors.warning}14`};
+  color: ${({ theme }) => theme.colors.warning};
   font-size: 0.85rem;
   line-height: 1.5;
   display: flex;
@@ -469,7 +403,7 @@ const StepLabel = styled.span`
 
 const FieldError = styled(motion.span)`
   font-size: 0.78rem;
-  color: #ef4444;
+  color: ${({ theme }) => theme.colors.error};
   margin-top: -0.15rem;
 `;
 
@@ -545,8 +479,7 @@ const InlineLinkButton = styled.button`
 const ConfirmBackdrop = styled(motion.div)`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(3px);
+  background: ${({ theme }) => theme.colors.overlay};
   z-index: 1100;
   display: flex;
   align-items: center;
@@ -558,11 +491,11 @@ const ConfirmBox = styled(motion.div)<{ $isDark: boolean }>`
   width: 100%;
   max-width: 400px;
   padding: 2rem;
-  border-radius: 16px;
+  border-radius: 8px;
   background: ${({ theme, $isDark }) =>
     $isDark ? theme.colors.surface : theme.colors.background};
   border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: ${({ theme }) => theme.shadows.large};
   text-align: center;
 `;
 
@@ -571,8 +504,8 @@ const ConfirmIcon = styled.div`
   height: 3rem;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background: #ef444418;
-  color: #ef4444;
+  background: ${({ theme }) => `${theme.colors.error}18`};
+  color: ${({ theme }) => theme.colors.error};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -620,7 +553,7 @@ const IdBox = styled.button<{ $isDark: boolean; $copied: boolean }>`
   justify-content: space-between;
   width: 100%;
   padding: 1rem 1.25rem;
-  border-radius: 12px;
+  border-radius: 6px;
   border: 2px solid ${({ theme, $copied }) =>
     $copied ? theme.colors.primary : `${theme.colors.primary}40`};
   background: ${({ theme }) => `${theme.colors.primary}10`};
@@ -641,8 +574,6 @@ const IdLabel = styled.span`
   font-size: 0.8rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.primary};
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   display: block;
   text-align: left;
 `;
@@ -681,7 +612,7 @@ const DownloadRow = styled.div`
 const ManualSection = styled(motion.div) <{ $isDark: boolean }>`
   margin-top: 1.5rem;
   padding: 1.25rem 1.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   background: ${({ theme, $isDark }) =>
     $isDark ? `${theme.colors.background}99` : `${theme.colors.surface}99`};
   border: 1px solid ${({ theme }) => `${theme.colors.primary}20`};
@@ -709,8 +640,6 @@ const ManualRowLabel = styled.span`
   font-size: 0.8rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.textSecondary};
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 `;
 
 const ManualRowValue = styled.span`
@@ -753,16 +682,6 @@ const REQUIRED_EXTRAS: (keyof FormData)[] = ['hasDomain'];
 // ───────────────────────────────────────────────────────────────────────────────
 
 // ── Animation variants ─────────────────────────────────────────────────────────
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
-
 const backdropVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.25 } },
@@ -1065,60 +984,25 @@ export const OrderSection: React.FC = () => {
   const isStrictDeadline = form.deadline !== '' && form.deadline !== deadlineOptions[deadlineOptions.length - 1];
 
   return (
-    <SectionContainer id="order">
-      <SectionTitle>{t('order.title')}</SectionTitle>
+    <Section id="order" title={t('order.title')}>
 
-      <Wrapper
-        variants={!reducedMotion ? containerVariants : undefined}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-100px' }}
-      >
-        <Description variants={!reducedMotion ? itemVariants : undefined}>
-          {t('order.description')}
-        </Description>
+      <Description>{t('order.description')}</Description>
 
-        {/* ── Preview card (always visible, triggers modal) ── */}
-        <PreviewCard
-          ref={previewButtonRef}
-          type="button"
-          $isDark={isDark}
-          variants={!reducedMotion ? itemVariants : undefined}
-          onClick={openModal}
-          aria-label={t('order.preview.cta')}
-        >
-          {/* Skeleton fields */}
-          <PreviewField>
-            <PreviewLabel $w="30%" />
-            <PreviewInput />
-          </PreviewField>
-          <PreviewRow>
-            <PreviewField>
-              <PreviewLabel $w="40%" />
-              <PreviewInput />
-            </PreviewField>
-            <PreviewField>
-              <PreviewLabel $w="35%" />
-              <PreviewInput />
-            </PreviewField>
-          </PreviewRow>
-          <PreviewField>
-            <PreviewLabel $w="45%" />
-            <PreviewInput />
-          </PreviewField>
-          <PreviewField>
-            <PreviewLabel $w="50%" />
-            <PreviewTextarea />
-          </PreviewField>
-
-          {/* CTA overlay */}
-          <PreviewOverlay data-overlay>
-            <MdEdit size={32} color="currentColor" style={{ opacity: 0.7 }} />
-            <PreviewCta>{t('order.preview.cta')}</PreviewCta>
-            <PreviewHint>{t('order.preview.hint')}</PreviewHint>
-          </PreviewOverlay>
-        </PreviewCard>
-      </Wrapper>
+      <EntrySheet>
+        <div>
+          <StepsList aria-label={t('order.form.stepLabel', { current: 1, total: TOTAL_STEPS })}>
+            <li>{t('order.form.stepBasic')}</li>
+            <li>{t('order.form.stepContact')}</li>
+            <li>{t('order.form.stepProject')}</li>
+            <li>{t('order.form.stepDetails')}</li>
+            <li>{t('order.form.stepExtras')}</li>
+          </StepsList>
+        </div>
+        <Button ref={previewButtonRef} size="large" onClick={openModal}>
+          <MdEdit aria-hidden="true" />
+          {t('order.preview.cta')}
+        </Button>
+      </EntrySheet>
 
       {/* ── Modal ── */}
       <AnimatePresence>
@@ -1939,6 +1823,6 @@ export const OrderSection: React.FC = () => {
       </AnimatePresence>
 
       <PrivacyPolicyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
-    </SectionContainer>
+    </Section>
   );
 };

@@ -19,45 +19,21 @@ const ToggleButton = styled(motion.button)<{ $isDark: boolean }>`
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: ${({ theme, $isDark }) => $isDark 
-    ? `${theme.colors.surface}80` 
-    : `${theme.colors.background}80`
-  };
-  border: 1px solid ${({ theme, $isDark }) => $isDark
-    ? `${theme.colors.primary}40`
-    : `${theme.colors.primary}20`
-  };
-  color: ${({ theme, $isDark }) => $isDark
-    ? theme.colors.primary
-    : theme.colors.text
-  };
-  font-size: 1.2rem;
+  border-radius: 6px;
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  color: ${({ theme }) => theme.colors.text};
+  font-size: 1.15rem;
   cursor: pointer;
-  transition: all ${({ theme }) => theme.transitions.default};
-  backdrop-filter: blur(5px);
+  transition: border-color ${({ theme }) => theme.transitions.fast};
 
   &:hover {
-    background: ${({ theme, $isDark }) => $isDark
-      ? theme.colors.surface
-      : theme.colors.background
-    };
-    border-color: ${({ theme }) => theme.colors.primary};
-    color: ${({ theme }) => theme.colors.primary};
-    transform: translateY(-2px);
-    box-shadow: ${({ $isDark }) => $isDark
-      ? '0 4px 8px rgba(0, 0, 0, 0.3)'
-      : '0 4px 8px rgba(0, 0, 0, 0.1)'
-    };
+    border-color: ${({ theme }) => theme.colors.text};
   }
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.focusRing};
     outline-offset: 2px;
-  }
-
-  &:active {
-    transform: translateY(0);
   }
 `;
 
@@ -69,13 +45,13 @@ const ThemeMenu = styled(motion.div)`
   padding: 8px;
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: ${({ theme }) => theme.shadows.large};
   z-index: 1000;
   min-width: 250px;
   max-height: 400px;
   overflow-y: auto;
-  backdrop-filter: blur(10px);
+  
 
   /* Scrollbar styling */
   &::-webkit-scrollbar {
@@ -125,8 +101,6 @@ const GroupTitle = styled(motion.div)`
   color: ${({ theme }) => theme.colors.textSecondary};
   font-weight: 600;
   opacity: 0.9;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 `;
 
 const ThemeOption = styled(motion.button)<{ $isActive: boolean }>`
@@ -357,8 +331,6 @@ export const ThemeToggle: React.FC = () => {
           e.stopPropagation();
           setIsMenuOpen(!isMenuOpen);
         }}
-        whileHover={reducedMotion ? undefined : { scale: 1.1 }}
-        whileTap={reducedMotion ? undefined : { scale: 0.9 }}
         aria-label={t(isMenuOpen ? 'theme.closeMenu' : 'theme.openMenu')}
         aria-expanded={isMenuOpen}
         aria-controls={themeMenuId}

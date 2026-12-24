@@ -1,9 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import { TechnologyIcon } from '@/components/ui/TechnologyIcon';
 import { useTranslation } from 'react-i18next';
-import { useAnimation } from '@/context/hooks/useAnimation';
 import {
   // Frontend Core
   SiHtml5,
@@ -44,159 +41,162 @@ const CATEGORY_FILTER_MAP: Record<CategoryFilter, string[]> = {
   planned: ['plannedSkills'],
 };
 
+type SkillLevel = 'learning' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'master' | 'hobby' | 'professional' | 'planned';
+
+/** How many of the four graph-paper squares are filled for each level. */
+const LEVEL_SQUARES: Record<SkillLevel, number> = {
+  planned: 0,
+  learning: 1,
+  hobby: 1,
+  beginner: 1,
+  intermediate: 2,
+  advanced: 3,
+  professional: 3,
+  expert: 4,
+  master: 4,
+};
+const MAX_SQUARES = 4;
+
 const FilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 2rem;
+  gap: 0.4rem;
+  margin-bottom: 2.5rem;
 `;
 
 const FilterChip = styled.button<{ $isActive: boolean }>`
-  padding: 0.35rem 0.9rem;
-  border-radius: 20px;
-  border: 1px solid ${({ theme, $isActive }) =>
-    $isActive ? theme.colors.primary : `${theme.colors.primary}30`};
-  background: ${({ theme, $isActive }) =>
-    $isActive ? theme.colors.primary : 'transparent'};
-  color: ${({ theme, $isActive }) =>
-    $isActive ? theme.colors.background : theme.colors.text};
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all ${({ theme }) => theme.transitions.default};
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid ${({ theme, $isActive }) => $isActive ? theme.colors.text : theme.colors.border};
+  background: ${({ theme, $isActive }) => $isActive ? theme.colors.text : theme.colors.surface};
+  color: ${({ theme, $isActive }) => $isActive ? theme.colors.background : theme.colors.text};
+  font-size: 0.88rem;
+  font-weight: 600;
 
   &:hover {
-    background: ${({ theme, $isActive }) =>
-      $isActive ? theme.colors.primary : `${theme.colors.primary}15`};
-    border-color: ${({ theme }) => theme.colors.primary};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary};
-    outline-offset: 2px;
+    border-color: ${({ theme }) => theme.colors.text};
   }
 `;
 
-const Container = styled(motion.div)`
+const Container = styled.div`
   display: grid;
-  gap: 3rem;
+  gap: 2.75rem;
 `;
 
-const CategorySection = styled(motion.div)<{ $isPlanned?: boolean }>`
-  background: ${({ theme, $isPlanned }) => $isPlanned
-    ? `${theme.colors.surface}20`
-    : `${theme.colors.surface}40`
-  };
-  border-radius: 16px;
-  padding: 2rem;
-  border: 1px solid ${({ theme, $isPlanned }) => $isPlanned
-    ? `${theme.colors.textSecondary}15`
-    : `${theme.colors.primary}10`
-  };
-  transition: border-color ${({ theme }) => theme.transitions.default};
-  opacity: ${({ $isPlanned }) => $isPlanned ? 0.8 : 1};
-  will-change: auto;
-
-  &:hover {
-    border-color: ${({ theme, $isPlanned }) => $isPlanned
-      ? `${theme.colors.textSecondary}30`
-      : `${theme.colors.primary}30`
-    };
-  }
+const CategorySection = styled.section<{ $isPlanned?: boolean }>`
+  opacity: ${({ $isPlanned }) => $isPlanned ? 0.85 : 1};
 `;
 
 const CategoryTitle = styled.h3`
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.colors.primary};
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+  font-size: 1.15rem;
 `;
 
 const CategoryDescription = styled.p`
   color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 0.95rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  margin: 0.2rem 0 0.9rem;
 `;
 
-const Grid = styled(motion.div)`
-  display: flex;
-  flex-wrap: wrap;
+const Rows = styled.ul`
+  list-style: none;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+`;
+
+const Row = styled.li`
+  display: grid;
+  grid-template-columns: 11rem 12.5rem minmax(0, 1fr);
   gap: 1.5rem;
-  justify-content: center;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    gap: 1rem;
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 1rem;
   }
 `;
 
-const gridVariants = {
-  hidden: { opacity: 1 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.06
-    }
-  }
-};
+const Name = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
+  svg {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: ${({ theme }) => theme.colors.textSecondary};
+    transform: translateY(0.1em);
   }
-};
+`;
 
-const categoryVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut'
-    }
+const Level = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  white-space: nowrap;
+`;
+
+const Squares = styled.span`
+  display: inline-flex;
+  gap: 2px;
+  transform: translateY(0.05em);
+`;
+
+const Square = styled.span<{ $filled: boolean }>`
+  width: 10px;
+  height: 10px;
+  border: 1px solid ${({ theme }) => theme.colors.primary};
+  background: ${({ theme, $filled }) => $filled ? theme.colors.primary : 'transparent'};
+`;
+
+const SkillDescription = styled.span`
+  color: ${({ theme }) => theme.colors.textSecondary};
+  font-size: 0.93rem;
+  line-height: 1.5;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-column: 1 / -1;
   }
-};
+`;
 
 const technologies = {
   frontendCore: [
-    { id: 'html5', icon: <SiHtml5 />, level: 'advanced' as const },
-    { id: 'css3', icon: <SiCss3 />, level: 'advanced' as const },
-    { id: 'javascript', icon: <SiJavascript />, level: 'intermediate' as const },
-    { id: 'typescript', icon: <SiTypescript />, level: 'intermediate' as const }
+    { id: 'html5', icon: <SiHtml5 />, level: 'advanced' as SkillLevel },
+    { id: 'css3', icon: <SiCss3 />, level: 'advanced' as SkillLevel },
+    { id: 'javascript', icon: <SiJavascript />, level: 'intermediate' as SkillLevel },
+    { id: 'typescript', icon: <SiTypescript />, level: 'intermediate' as SkillLevel }
   ],
   frontendFrameworks: [
-    { id: 'react', icon: <SiReact />, level: 'learning' as const },
-    { id: 'nextjs', icon: <SiNextdotjs />, level: 'learning' as const },
-    { id: 'tailwindcss', icon: <SiTailwindcss />, level: 'learning' as const },
-    { id: 'angular', icon: <SiAngular />, level: 'learning' as const },
-    { id: 'bootstrap', icon: <SiBootstrap />, level: 'beginner' as const }
+    { id: 'react', icon: <SiReact />, level: 'learning' as SkillLevel },
+    { id: 'nextjs', icon: <SiNextdotjs />, level: 'learning' as SkillLevel },
+    { id: 'tailwindcss', icon: <SiTailwindcss />, level: 'learning' as SkillLevel },
+    { id: 'angular', icon: <SiAngular />, level: 'learning' as SkillLevel },
+    { id: 'bootstrap', icon: <SiBootstrap />, level: 'beginner' as SkillLevel }
   ],
   backendDb: [
-    { id: 'php', icon: <SiPhp />, level: 'beginner' as const },
-    { id: 'mysql', icon: <SiMysql />, level: 'beginner' as const }
+    { id: 'php', icon: <SiPhp />, level: 'beginner' as SkillLevel },
+    { id: 'mysql', icon: <SiMysql />, level: 'beginner' as SkillLevel }
   ],
   programming: [
-    { id: 'cpp', icon: <SiCplusplus />, level: 'intermediate' as const },
-    { id: 'csharp', icon: <SiSharp />, level: 'intermediate' as const },
-    { id: 'python', icon: <SiPython />, level: 'beginner' as const },
-    { id: 'java', icon: <FaJava />, level: 'beginner' as const }
+    { id: 'cpp', icon: <SiCplusplus />, level: 'intermediate' as SkillLevel },
+    { id: 'csharp', icon: <SiSharp />, level: 'intermediate' as SkillLevel },
+    { id: 'python', icon: <SiPython />, level: 'beginner' as SkillLevel },
+    { id: 'java', icon: <FaJava />, level: 'beginner' as SkillLevel }
   ],
   devTools: [
-    { id: 'git', icon: <SiGit />, level: 'intermediate' as const },
-    { id: 'markdown', icon: <SiMarkdown />, level: 'advanced' as const }
+    { id: 'git', icon: <SiGit />, level: 'intermediate' as SkillLevel },
+    { id: 'markdown', icon: <SiMarkdown />, level: 'advanced' as SkillLevel }
   ],
   systemDevops: [
-    { id: 'androidStudio', icon: <SiAndroidstudio />, level: 'beginner' as const },
-    { id: 'batch', icon: <IoTerminal />, level: 'intermediate' as const }
+    { id: 'androidStudio', icon: <SiAndroidstudio />, level: 'beginner' as SkillLevel },
+    { id: 'batch', icon: <IoTerminal />, level: 'intermediate' as SkillLevel }
   ],
   plannedSkills: [
-    { id: 'bash', icon: <SiGnubash />, level: 'planned' as const }
+    { id: 'bash', icon: <SiGnubash />, level: 'planned' as SkillLevel }
   ]
 };
 
@@ -204,8 +204,7 @@ const CATEGORY_FILTERS: CategoryFilter[] = ['all', 'frontend', 'backend', 'langu
 
 export const TechnologyGrid: React.FC = () => {
   const { t } = useTranslation();
-  const { reducedMotion } = useAnimation();
-  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('frontend');
+  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
 
   const handleFilterClick = useCallback((f: CategoryFilter) => {
     setActiveFilter(f);
@@ -233,35 +232,35 @@ export const TechnologyGrid: React.FC = () => {
           </FilterChip>
         ))}
       </FilterRow>
-      <Container
-        variants={!reducedMotion ? containerVariants : undefined}
-        initial={reducedMotion ? false : 'hidden'}
-        whileInView={reducedMotion ? undefined : 'visible'}
-        viewport={{ once: true, margin: "-50px" }}
-      >
+      <Container>
         {visibleCategories.map(([category, techs]) => (
-          <CategorySection
-            key={category}
-            variants={!reducedMotion ? categoryVariants : undefined}
-            $isPlanned={category === 'plannedSkills'}
-          >
-            <CategoryTitle>
-              {t(`about.skills.categories.${category}.title`)}
-            </CategoryTitle>
-            <CategoryDescription>
-              {t(`about.skills.categories.${category}.description`)}
-            </CategoryDescription>
-            <Grid variants={!reducedMotion ? gridVariants : undefined}>
-              {techs.map((tech) => (
-                <TechnologyIcon
-                  key={tech.id}
-                  name={t(`about.skills.categories.${category}.skills.${tech.id}.name`)}
-                  description={t(`about.skills.categories.${category}.skills.${tech.id}.description`)}
-                  icon={tech.icon}
-                  level={tech.level}
-                />
-              ))}
-            </Grid>
+          <CategorySection key={category} $isPlanned={category === 'plannedSkills'}>
+            <CategoryTitle>{t(`about.skills.categories.${category}.title`)}</CategoryTitle>
+            <CategoryDescription>{t(`about.skills.categories.${category}.description`)}</CategoryDescription>
+            <Rows>
+              {techs.map((tech) => {
+                const filled = LEVEL_SQUARES[tech.level];
+                return (
+                  <Row key={tech.id}>
+                    <Name>
+                      <span aria-hidden="true">{tech.icon}</span>
+                      {t(`about.skills.categories.${category}.skills.${tech.id}.name`)}
+                    </Name>
+                    <Level>
+                      <Squares aria-hidden="true">
+                        {Array.from({ length: MAX_SQUARES }, (_, index) => (
+                          <Square key={index} $filled={index < filled} />
+                        ))}
+                      </Squares>
+                      {t(`about.skills.levels.${tech.level}`)}
+                    </Level>
+                    <SkillDescription>
+                      {t(`about.skills.categories.${category}.skills.${tech.id}.description`)}
+                    </SkillDescription>
+                  </Row>
+                );
+              })}
+            </Rows>
           </CategorySection>
         ))}
       </Container>

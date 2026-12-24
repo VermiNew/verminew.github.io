@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 const SkipLinkElement = styled.a`
   position: fixed;
-  top: -40px;
+  top: 0;
   left: 0;
+  /* Hidden fully above the viewport until focused, whatever the line height. */
+  transform: translateY(-110%);
   background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.background} !important;
   padding: 8px 16px;
@@ -15,7 +17,7 @@ const SkipLinkElement = styled.a`
   outline: none;
 
   &:focus {
-    top: 0;
+    transform: none;
   }
 
   &:hover,
