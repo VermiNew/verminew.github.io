@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T13:01:41.788Z",
+  "lastUpdated": "2026-12-25T08:22:24.592Z",
   "username": "VermiNew",
   "repos": [
     {
@@ -69,6 +69,27 @@
       "status": "active",
       "category": "tools",
       "featuredReason": "Safe, step-by-step PowerShell automation for fresh Windows installs"
+    },
+    {
+      "id": "local-converter",
+      "title": "Local Converter",
+      "description": "Local ffmpeg-powered converter: compress to an exact size, extract audio, change formats. Runs on your machine, no uploads.",
+      "technologies": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "PowerShell"
+      ],
+      "language": "JavaScript",
+      "githubUrl": "https://github.com/VermiNew/local-converter",
+      "liveUrl": "",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2026-12-24T15:18:12.000Z",
+      "updatedAt": "2026-12-24T15:50:06.000Z",
+      "priority": 3,
+      "status": "active"
     },
     {
       "id": "hidden-in-plain-sight",
