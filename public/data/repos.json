@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T08:22:24.592Z",
+  "lastUpdated": "2026-12-30T08:50:38.394Z",
   "username": "VermiNew",
   "repos": [
     {
@@ -69,6 +69,22 @@
       "status": "active",
       "category": "tools",
       "featuredReason": "Safe, step-by-step PowerShell automation for fresh Windows installs"
+    },
+    {
+      "id": "cutwave-releases",
+      "title": "Cutwave Releases",
+      "description": "Official CutWave builds: Windows installer and Linux AppImage. Webcam rhythm game by VermiNew.",
+      "technologies": [],
+      "language": "Unknown",
+      "githubUrl": "https://github.com/VermiNew/cutwave-releases",
+      "liveUrl": "",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2026-12-29T09:12:17.000Z",
+      "updatedAt": "2026-12-29T09:12:20.000Z",
+      "priority": 3,
+      "status": "active"
     },
     {
       "id": "local-converter",
