@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T08:50:38.394Z",
+  "lastUpdated": "2027-01-02T08:41:30.281Z",
   "username": "VermiNew",
   "repos": [
     {
@@ -69,6 +69,28 @@
       "status": "active",
       "category": "tools",
       "featuredReason": "Safe, step-by-step PowerShell automation for fresh Windows installs"
+    },
+    {
+      "id": "goldenhour",
+      "title": "Goldenhour",
+      "description": "A quiet 3D garden for meeting the people you miss. Walk together, sit on a bench, talk and hold hands, even when you live hundreds of kilometres apart.",
+      "technologies": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "PowerShell",
+        "TypeScript"
+      ],
+      "language": "TypeScript",
+      "githubUrl": "https://github.com/VermiNew/goldenhour",
+      "liveUrl": "",
+      "featured": false,
+      "archived": false,
+      "visibility": "public",
+      "createdAt": "2027-01-01T12:07:11.000Z",
+      "updatedAt": "2027-01-01T13:15:19.000Z",
+      "priority": 3,
+      "status": "active"
     },
     {
       "id": "cutwave-releases",
